@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fragment Explanation Explorer</title>
+<style>
+  :root{
+    --ground:#F6F5F1; --card:#FFFFFF; --ink:#1B1F24; --muted:#5B6875; --line:#DDE3E8;
+    --teal:#0F766E; --teal-dk:#0F3D3A; --teal-lt:#ECF6F4;
+    --clay:#C2410C; --clay-lt:#FFF4EC;
+    --pos:#0F766E; --neg:#9A3412;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ground);color:var(--ink);
+       font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+       font-size:15px;line-height:1.5}
+  h1,h2,h3{margin:0;font-weight:650;letter-spacing:-0.01em}
+  button{font:inherit;cursor:pointer}
+  code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:0.92em}
+
+  header{background:var(--teal-dk);color:#fff;padding:20px 24px}
+  .hwrap{max-width:1280px;margin:0 auto;display:flex;flex-wrap:wrap;gap:16px;
+         align-items:flex-end;justify-content:space-between}
+  header h1{font-size:22px}
+  header p{margin:4px 0 0;color:#B9D8D3;font-size:13.5px;max-width:62ch}
+  .hctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  select{font:inherit;padding:7px 10px;border-radius:8px;border:1px solid #2C5C57;
+         background:#164845;color:#fff}
+  .chipinfo{font-size:12.5px;color:#B9D8D3;background:#164845;padding:6px 10px;border-radius:999px}
+
+  main{max-width:1280px;margin:0 auto;padding:22px 24px 60px}
+
+  .banner{background:var(--clay-lt);border:1px solid var(--clay);border-radius:12px;
+          padding:12px 16px;margin-bottom:18px;display:flex;gap:12px;align-items:flex-start}
+  .banner strong{color:var(--clay)}
+  .banner p{margin:2px 0 0;font-size:13.5px;color:#6B3A22}
+
+  .empty{background:var(--card);border:2px dashed var(--line);border-radius:16px;
+         padding:48px 28px;text-align:center}
+  .empty h2{font-size:19px;margin-bottom:8px}
+  .empty p{color:var(--muted);max-width:56ch;margin:0 auto 20px;font-size:14px}
+  .empty.drag{border-color:var(--teal);background:var(--teal-lt)}
+  .btn{background:var(--teal);color:#fff;border:0;border-radius:9px;padding:10px 18px;font-weight:600}
+  .btn.ghost{background:transparent;color:var(--teal);border:1.5px solid var(--teal)}
+  .btn:hover{filter:brightness(1.08)}
+
+  .layout{display:grid;grid-template-columns:300px minmax(0,1fr);gap:22px;align-items:start}
+  @media (max-width:900px){.layout{grid-template-columns:1fr}}
+
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .panel>h3{padding:13px 16px;border-bottom:1px solid var(--line);font-size:13px;
+            text-transform:uppercase;letter-spacing:0.06em;color:var(--muted)}
+
+  .mlist{max-height:72vh;overflow:auto}
+  .mitem{width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);
+         padding:11px 16px;display:flex;gap:10px;align-items:center}
+  .mitem:hover{background:var(--teal-lt)}
+  .mitem[aria-current="true"]{background:var(--teal-lt);box-shadow:inset 3px 0 0 var(--teal)}
+  .mitem .smi{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+              font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--ink)}
+  .tag{flex:none;font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;
+       background:var(--teal-lt);color:var(--teal)}
+  .tag.n{background:#FDECE4;color:var(--neg)}
+
+  .detail{display:flex;flex-direction:column;gap:18px}
+  .row{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:18px}
+  @media (max-width:1000px){.row{grid-template-columns:1fr}}
+
+  .struct{padding:16px;display:flex;flex-direction:column;gap:12px;align-items:center}
+  .struct svg{max-width:100%;height:auto}
+  .structfall{width:100%;display:flex;flex-wrap:wrap;gap:8px}
+  .legend{display:flex;flex-wrap:wrap;gap:8px;font-size:12px;width:100%}
+  .lgi{display:flex;align-items:center;gap:6px;color:var(--muted)}
+  .sw{width:12px;height:12px;border-radius:3px;border:1px solid rgba(0,0,0,.15)}
+
+  .chips{display:flex;flex-wrap:wrap;gap:8px;padding:14px 16px;border-bottom:1px solid var(--line)}
+  .chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 13px;
+        font-size:13px;color:var(--muted);font-weight:550}
+  .chip[aria-pressed="true"]{border-color:var(--teal);background:var(--teal);color:#fff}
+  .chip .fid{opacity:.75;font-variant-numeric:tabular-nums;margin-left:5px}
+
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th{text-align:left;padding:9px 12px;border-bottom:2px solid var(--line);
+     font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+  td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+  tr.sel td{background:var(--teal-lt)}
+  .fnum{width:30px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .ftext{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;word-break:break-word}
+  .ftext .grp{font-family:inherit;color:var(--muted);font-size:12px}
+  .bar{position:relative;height:16px;background:#EFF2F4;border-radius:4px;min-width:90px}
+  .bar i{position:absolute;top:0;bottom:0;border-radius:3px}
+  .bar i.p{background:var(--teal)} .bar i.n{background:var(--clay)}
+  .bar .mid{position:absolute;top:-2px;bottom:-2px;width:1px;background:#B6C0C9}
+  .shv{font-variant-numeric:tabular-nums;color:var(--muted);font-size:12px;width:52px;
+       display:inline-block;text-align:right}
+  .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#DDE3E8;margin-right:3px}
+  .dot.on{background:var(--teal)}
+  .flip{font-size:11px;font-weight:700;color:var(--clay);background:var(--clay-lt);
+        padding:1px 6px;border-radius:999px}
+
+  .rat{padding:16px;white-space:pre-wrap;font-size:13.5px;color:#263038;
+       max-height:340px;overflow:auto}
+  .meta{display:flex;flex-wrap:wrap;gap:18px;padding:14px 16px;font-size:13px;color:var(--muted)}
+  .meta b{color:var(--ink);font-weight:650}
+
+  .quizbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;
+           padding:12px 16px;background:var(--teal-lt);border-bottom:1px solid var(--line)}
+  .quizbar p{margin:0;font-size:13px;color:var(--teal-dk)}
+  .score{background:#fff;border:1px solid var(--teal);color:var(--teal);
+         border-radius:999px;padding:3px 11px;font-size:12.5px;font-weight:700}
+  .pickbtn{border:1.5px solid var(--line);background:#fff;border-radius:7px;
+           padding:3px 9px;font-size:12px;color:var(--muted)}
+  .pickbtn[aria-pressed="true"]{border-color:var(--clay);background:var(--clay);color:#fff}
+  .hide{display:none !important}
+  footer{max-width:1280px;margin:0 auto;padding:0 24px 40px;color:var(--muted);font-size:12.5px}
+</style>
+</head>
+<body>
+<header>
+  <div class="hwrap">
+    <div>
+      <h1>Fragment Explanation Explorer</h1>
+      <p>Which molecular fragments does a graph neural network actually use — and do the
+         explanations agree with the exact Shapley values?</p>
+    </div>
+    <div class="hctl">
+      <label class="hide" for="ds">Dataset</label>
+      <select id="ds" class="hide"></select>
+      <span id="modeTag" class="chipinfo hide"></span>
+      <button id="quizToggle" class="btn ghost hide" style="background:#fff">Quiz me</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div id="sampleBanner" class="banner hide">
+    <div>
+      <strong>Sample data — not real results.</strong>
+      <p>These three molecules are hand-made placeholders so you can see the layout.
+         Load <code>demo_data.json</code> to replace them.
+         <button id="reload" class="btn ghost" style="padding:4px 10px;margin-left:6px">Load a file</button></p>
+    </div>
+  </div>
+
+  <section id="empty" class="empty">
+    <h2>Load the explanation data</h2>
+    <p>Drop <code>demo_data.json</code> anywhere on this page, or pick it below.
+       On a site that serves the file next to this page, it loads on its own.</p>
+    <p style="margin-bottom:22px"><input type="file" id="file" accept=".json" style="font:inherit"></p>
+    <button id="useSample" class="btn ghost">Preview with sample data</button>
+  </section>
+
+  <div id="app" class="layout hide">
+    <aside class="panel">
+      <h3 id="listHead">Molecules</h3>
+      <div id="mlist" class="mlist"></div>
+    </aside>
+
+    <section class="detail">
+      <div class="row">
+        <div class="panel struct" id="structPanel">
+          <div id="struct"></div>
+          <div class="legend" id="legend"></div>
+        </div>
+
+        <div class="panel">
+          <h3>Prediction</h3>
+          <div class="meta" id="meta"></div>
+          <h3>Explainers &mdash; fidelity on this molecule</h3>
+          <div class="chips" id="chips"></div>
+          <div class="rat mono" id="smiBox" style="max-height:none;padding-top:10px"></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="quizbar hide" id="quizbar">
+          <p id="quizMsg">Pick the fragments you think drove the prediction, then reveal.</p>
+          <button id="reveal" class="btn" style="padding:6px 14px">Reveal</button>
+          <span id="score" class="score hide"></span>
+        </div>
+        <h3 id="tableHead">Fragments</h3>
+        <div style="overflow:auto"><table id="ftable"></table></div>
+      </div>
+
+      <div class="panel" id="ratPanel">
+        <h3>What the model said <span style="text-transform:none;letter-spacing:0" id="ratWho"></span></h3>
+        <div class="rat" id="rationale"></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer id="foot"></footer>
+
+<script src="https://unpkg.com/@rdkit/rdkit/dist/RDKit_minimal.js" defer></script>
+<script>
+"use strict";
+
+/* ----------------------------------------------------------- method registry */
+const METHODS = [
+  {key:"gspell",       label:"GSPELL",            keep:"gspell_keep",       fid:"gspell_fid"},
+  {key:"llm",          label:"LLM, no prompts",   keep:"llm_keep",          fid:"llm_fid"},
+  {key:"gnnexp_k",     label:"GNNExplainer",      keep:"gnnexp_k_keep",     fid:"gnnexp_k_fid"},
+  {key:"frag_gradcam", label:"Grad-CAM frag",     keep:"frag_gradcam_keep", fid:"frag_gradcam_fid"},
+  {key:"atom_gradcam", label:"Grad-CAM atom",     keep:"atom_gradcam_keep", fid:"atom_gradcam_fid"},
+  {key:"attention",    label:"Attention",         keep:"attention_keep",    fid:"attention_fid"},
+  {key:"shapley",      label:"Shapley (exact)",   keep:null,                fid:null},
+];
+
+/* ------------------------------------------------------------------- sample */
+const SAMPLE = {
+  generated:"sample", mode:"covalent only", sample:true,
+  datasets:{"SAMPLE (illustrative only)":{task:"classification",metric:"ROC-AUC",threshold:0.5,molecules:[
+    {smiles:"CC(=O)Oc1ccccc1C(=O)O", n_fragments:3, y:1, gin_score:0.81,
+     fragments:["CC(=O) (ester, acetyl)","Oc1ccccc1 (benzene ring, ether)","C(=O)O (carboxylic acid)"],
+     atom_groups:[[0,1,2],[3,4,5,6,7,8,9],[10,11,12]],
+     gspell_keep:[1,2], gspell_fid:1, gspell_size:2,
+     llm_keep:[2], llm_fid:0,
+     gnnexp_k_keep:[1,2], gnnexp_k_fid:1,
+     frag_gradcam_keep:[1,2], frag_gradcam_fid:1,
+     atom_gradcam_keep:[0,1], atom_gradcam_fid:0,
+     attention_keep:[1,2], attention_fid:1,
+     random_fid:0.6, random_size:2,
+     shapley:[-0.04,0.42,0.19], removal_flips:[false,true,false],
+     gspell_output:"Fragment 0 — CC(=O), an acetyl ester group. Small and mostly a leaving group here; does not drive the prediction. NO\nFragment 1 — Oc1ccccc1, an aromatic ring with an ether oxygen. The aromatic system is the main hydrophobic feature. YES\nFragment 2 — C(=O)O, a carboxylic acid. Ionisable, strongly shapes the property. YES"},
+    {smiles:"CC(C)Cc1ccc(cc1)C(C)C(=O)O", n_fragments:3, y:1, gin_score:0.74,
+     fragments:["CC(C)C (isobutyl, alkyl)","c1ccccc1 (benzene ring)","C(C)C(=O)O (carboxylic acid)"],
+     atom_groups:[[0,1,2,3],[4,5,6,7,8,9],[10,11,12,13,14]],
+     gspell_keep:[1], gspell_fid:1, gspell_size:1,
+     llm_keep:[1,2], llm_fid:1,
+     gnnexp_k_keep:[2], gnnexp_k_fid:0,
+     frag_gradcam_keep:[1], frag_gradcam_fid:1,
+     atom_gradcam_keep:[2], atom_gradcam_fid:0,
+     attention_keep:[1], attention_fid:1,
+     random_fid:0.5, random_size:2,
+     shapley:[0.11,0.33,-0.08], removal_flips:[false,true,false],
+     gspell_output:"Fragment 0 — CC(C)C, a branched alkyl group. Adds bulk but little else. NO\nFragment 1 — c1ccccc1, a benzene ring. Carries the hydrophobic character the model keys on. YES\nFragment 2 — C(C)C(=O)O, a propanoic acid. Polar, works against the predicted class. NO"},
+    {smiles:"CC(=O)Nc1ccc(O)cc1", n_fragments:3, y:0, gin_score:0.29,
+     fragments:["CC(=O)N (amide)","c1ccccc1 (benzene ring)","O (hydroxyl)"],
+     atom_groups:[[0,1,2,3],[4,5,6,7,9,10],[8]],
+     gspell_keep:[0,2], gspell_fid:1, gspell_size:2,
+     llm_keep:[0], llm_fid:0,
+     gnnexp_k_keep:[0,1], gnnexp_k_fid:0,
+     frag_gradcam_keep:[0,2], frag_gradcam_fid:1,
+     atom_gradcam_keep:[1,2], atom_gradcam_fid:1,
+     attention_keep:[0,1], attention_fid:0,
+     random_fid:0.4, random_size:2,
+     shapley:[0.28,-0.05,0.21], removal_flips:[true,false,false],
+     gspell_output:"Fragment 0 — CC(=O)N, an amide. Hydrogen-bond donor and acceptor; the model leans on it. YES\nFragment 1 — c1ccccc1, a benzene ring. Present but not decisive on its own. NO\nFragment 2 — O, a hydroxyl group. Adds polarity in the same direction as the amide. YES"}
+  ]}}
+};
+
+/* ------------------------------------------------------------------- state */
+let DATA=null, DSNAME=null, MOL=null, METHOD="gspell", RDKIT=null;
+let QUIZ=false, PICKS=new Set(), REVEALED=false;
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const num=(v,d=2)=>(v===undefined||v===null||Number.isNaN(v))?"—":Number(v).toFixed(d);
+
+/* ------------------------------------------------------------------ RDKit */
+function waitForRDKit(){
+  if(!window.initRDKitModule) return Promise.resolve(null);
+  return window.initRDKitModule().then(m=>{RDKIT=m; return m;}).catch(()=>null);
+}
+
+/* fragment palette — distinct in hue AND lightness so it survives grayscale */
+const PALETTE=[[15,118,110],[194,65,12],[55,96,148],[146,64,14],[22,101,52],
+               [112,53,140],[161,98,7],[20,83,95],[136,19,55],[63,98,18],[120,53,15],[30,64,124]];
+const rgbCss=c=>`rgb(${c[0]},${c[1]},${c[2]})`;
+
+/* ------------------------------------------------------------------- data */
+function load(data,{sample=false}={}){
+  DATA=data; DATA.sample=sample||!!data.sample;
+  $("empty").classList.add("hide");
+  $("app").classList.remove("hide");
+  $("ds").classList.remove("hide"); $("modeTag").classList.remove("hide");
+  $("quizToggle").classList.remove("hide");
+  $("sampleBanner").classList.toggle("hide",!DATA.sample);
+
+  const names=Object.keys(DATA.datasets).filter(n=>(DATA.datasets[n].molecules||[]).length);
+  $("ds").innerHTML=names.map(n=>`<option>${esc(n)}</option>`).join("");
+  $("modeTag").textContent=`${DATA.mode||"covalent only"} · built ${DATA.generated||"—"}`;
+  const total=names.reduce((a,n)=>a+DATA.datasets[n].molecules.length,0);
+  $("foot").textContent=`${total} molecules across ${names.length} dataset${names.length===1?"":"s"}.`
+    +` Fidelity means the model keeps its prediction when only that explainer's fragments are left.`
+    +` Shapley values are exact, enumerated over all fragment subsets.`;
+  selectDataset(names[0]);
+}
+
+function selectDataset(name){
+  DSNAME=name; $("ds").value=name;
+  const ms=DATA.datasets[name].molecules;
+  $("listHead").textContent=`Molecules — ${ms.length}`;
+  $("mlist").innerHTML=ms.map((m,i)=>{
+    const pos=isPositive(m);
+    return `<button class="mitem" data-i="${i}">
+      <span class="tag ${pos?"":"n"}">${pos?"pos":"neg"}</span>
+      <span class="smi">${esc(m.smiles)}</span>
+      <span class="tag" style="background:#EFF2F4;color:#5B6875">${m.n_fragments}f</span>
+    </button>`;}).join("");
+  [...$("mlist").querySelectorAll(".mitem")].forEach(b=>
+    b.onclick=()=>selectMol(ms[+b.dataset.i],+b.dataset.i));
+  selectMol(ms[0],0);
+}
+
+function isPositive(m){
+  const ds=DATA.datasets[DSNAME];
+  const t=ds.threshold!==undefined?ds.threshold:0;
+  return (m.gin_score??0)>=t;
+}
+
+function selectMol(m,i){
+  MOL=m; PICKS=new Set(); REVEALED=false;
+  [...$("mlist").querySelectorAll(".mitem")].forEach((b,j)=>
+    b.setAttribute("aria-current",String(j===i)));
+  render();
+}
+
+/* ---------------------------------------------------------------- rendering */
+function keepSet(m,method){
+  if(method==="shapley"){
+    const s=m.shapley; if(!s) return new Set();
+    const k=Math.max(1,m.gspell_size??Math.ceil(s.length/2));
+    return new Set(s.map((v,i)=>[v,i]).sort((a,b)=>b[0]-a[0]).slice(0,k).map(p=>p[1]));
+  }
+  const def=METHODS.find(x=>x.key===method);
+  return new Set((def&&def.keep&&m[def.keep])||[]);
+}
+
+function render(){
+  const m=MOL,ds=DATA.datasets[DSNAME];
+  const avail=METHODS.filter(x=>x.key==="shapley"?!!m.shapley:Array.isArray(m[x.keep]));
+  if(!avail.some(x=>x.key===METHOD)) METHOD=avail.length?avail[0].key:"gspell";
+
+  // chips
+  $("chips").innerHTML=avail.map(x=>{
+    const f=x.fid?m[x.fid]:null;
+    return `<button class="chip" data-k="${x.key}" aria-pressed="${x.key===METHOD}">${esc(x.label)}`
+      +(f===undefined||f===null?"":`<span class="fid">${f>=0.5?"kept":"lost"}</span>`)+`</button>`;
+  }).join("")+(m.random_fid!==undefined
+      ?`<span class="chip" style="cursor:default;opacity:.7">Random half · ${num(m.random_fid*100,0)}%</span>`:"");
+  [...$("chips").querySelectorAll(".chip[data-k]")].forEach(b=>
+    b.onclick=()=>{METHOD=b.dataset.k;render();});
+
+  // meta
+  const pos=isPositive(m);
+  $("meta").innerHTML=[
+    `Model score <b>${num(m.gin_score)}</b>`,
+    `Predicted <b style="color:${pos?"var(--pos)":"var(--neg)"}">${pos?"positive":"negative"}</b>`,
+    m.y!==undefined?`True label <b>${ds.task==="regression"?num(m.y):(m.y?"positive":"negative")}</b>`:"",
+    `Fragments <b>${m.n_fragments}</b>`,
+  ].filter(Boolean).join("");
+  $("smiBox").textContent=m.smiles;
+
+  drawStructure();
+  drawTable();
+
+  const who=METHOD==="gspell"?"(GSPELL, with soft prompts)"
+            :METHOD==="llm"?"(the same LLM, no soft prompts)":"";
+  const text=METHOD==="llm"?m.llm_output:m.gspell_output;
+  $("ratWho").textContent=who;
+  $("ratPanel").classList.toggle("hide",!text);
+  if(text) $("rationale").textContent=text;
+
+  $("quizbar").classList.toggle("hide",!QUIZ);
+  $("score").classList.toggle("hide",!REVEALED);
+  $("tableHead").textContent=QUIZ&&!REVEALED?"Fragments — pick the ones you think matter":"Fragments";
+}
+
+function drawStructure(){
+  const m=MOL,keep=keepSet(m,METHOD),box=$("struct");
+  const colors={};
+  (m.atom_groups||[]).forEach((g,f)=>{
+    if(!keep.has(f))return;
+    const c=PALETTE[f%PALETTE.length];
+    g.forEach(a=>{colors[a]=[c[0]/255,c[1]/255,c[2]/255];});
+  });
+  let drew=false;
+  if(RDKIT&&m.atom_groups){
+    try{
+      const mol=RDKIT.get_mol(m.smiles);
+      if(mol&&mol.is_valid()){
+        const det={width:400,height:300,atoms:Object.keys(colors).map(Number),
+                   highlightAtomColors:colors,bonds:[],
+                   highlightColour:[0.06,0.46,0.43],addStereoAnnotation:false};
+        box.innerHTML=mol.get_svg_with_highlights(JSON.stringify(det));
+        drew=true;
+      }
+      if(mol) mol.delete();
+    }catch(e){drew=false;}
+  }
+  if(!drew){
+    box.innerHTML=`<div class="structfall">`+(m.fragments||[]).map((t,f)=>{
+      const on=keep.has(f),c=rgbCss(PALETTE[f%PALETTE.length]);
+      return `<span class="ftext" style="padding:7px 11px;border-radius:9px;
+        border:2px solid ${on?c:"var(--line)"};background:${on?c+"14":"#fff"};
+        color:${on?c:"var(--muted)"}">${esc(t)}</span>`;}).join("")+`</div>
+      <p style="font-size:12px;color:var(--muted);margin:2px 0 0">
+        Structure drawing needs RDKit.js, which didn't load here. Fragments are listed instead.</p>`;
+  }
+  $("legend").innerHTML=(m.fragments||[]).map((t,f)=>{
+    const on=keep.has(f);
+    return `<span class="lgi" style="opacity:${on?1:.45}">
+      <span class="sw" style="background:${on?rgbCss(PALETTE[f%PALETTE.length]):"#fff"}"></span>
+      ${f}${on?"":" (not selected)"}</span>`;}).join("");
+}
+
+function drawTable(){
+  const m=MOL,sel=keepSet(m,METHOD);
+  const shap=m.shapley||null;
+  const mx=shap?Math.max(...shap.map(Math.abs),1e-6):1;
+  const cols=METHODS.filter(x=>x.key!=="shapley"&&Array.isArray(m[x.keep]));
+  const quizPick=QUIZ&&!REVEALED;
+
+  let head=`<tr><th class="fnum">#</th><th>Fragment</th>`;
+  if(shap) head+=`<th style="width:190px">Shapley contribution</th>`;
+  head+= quizPick?`<th style="width:90px">Your pick</th>`
+                 :`<th style="width:${Math.max(120,cols.length*26)}px">Chosen by</th>`;
+  head+=`</tr>`;
+
+  const rows=(m.fragments||[]).map((t,f)=>{
+    const on=sel.has(f);
+    const mt=t.match(/^(\S+)\s*(.*)$/)||[null,t,""];
+    let cell;
+    if(quizPick){
+      cell=`<button class="pickbtn" data-f="${f}" aria-pressed="${PICKS.has(f)}">${PICKS.has(f)?"picked":"pick"}</button>`;
+    }else{
+      cell=cols.map(c=>{
+        const yes=new Set(m[c.keep]).has(f);
+        return `<span class="dot ${yes?"on":""}" title="${esc(c.label)}: ${yes?"selected":"not selected"}"></span>`;
+      }).join("")+(m.removal_flips&&m.removal_flips[f]?` <span class="flip">removing flips it</span>`:"");
+    }
+    let bar="";
+    if(shap){
+      const v=shap[f],w=Math.abs(v)/mx*48;
+      bar=`<td><span class="bar"><span class="mid" style="left:50%"></span>
+        <i class="${v>=0?"p":"n"}" style="${v>=0?`left:50%;width:${w}%`:`right:50%;width:${w}%`}"></i></span>
+        <span class="shv">${v>=0?"+":""}${num(v)}</span></td>`;
+    }
+    return `<tr class="${on&&!quizPick?"sel":""}"><td class="fnum">${f}</td>
+      <td class="ftext"><b>${esc(mt[1])}</b> <span class="grp">${esc(mt[2])}</span></td>
+      ${bar}<td>${cell}</td></tr>`;
+  }).join("");
+
+  $("ftable").innerHTML=`<thead>${head}</thead><tbody>${rows}</tbody>`;
+  [...$("ftable").querySelectorAll(".pickbtn")].forEach(b=>b.onclick=()=>{
+    const f=+b.dataset.f; PICKS.has(f)?PICKS.delete(f):PICKS.add(f); drawTable();
+  });
+}
+
+/* --------------------------------------------------------------------- quiz */
+function reveal(){
+  const m=MOL;
+  if(!m.shapley){ $("quizMsg").textContent="No Shapley values stored for this molecule."; return; }
+  REVEALED=true;
+  const truth=keepSet(m,"shapley");
+  const hit=[...PICKS].filter(f=>truth.has(f)).length;
+  const gs=new Set(m.gspell_keep||[]);
+  const gsHit=[...gs].filter(f=>truth.has(f)).length;
+  $("quizMsg").textContent=`Top ${truth.size} by exact Shapley: ${[...truth].sort((a,b)=>a-b).join(", ")}.`;
+  $("score").textContent=`You ${hit}/${truth.size} · GSPELL ${gsHit}/${truth.size}`;
+  METHOD="shapley"; render();
+}
+
+/* ------------------------------------------------------------------- wiring */
+$("ds").onchange=e=>selectDataset(e.target.value);
+$("useSample").onclick=()=>load(structuredClone(SAMPLE),{sample:true});
+$("reload").onclick=()=>{$("app").classList.add("hide");$("sampleBanner").classList.add("hide");
+                         $("empty").classList.remove("hide");};
+$("quizToggle").onclick=()=>{QUIZ=!QUIZ;PICKS=new Set();REVEALED=false;
+  $("quizToggle").textContent=QUIZ?"Exit quiz":"Quiz me";render();};
+$("reveal").onclick=reveal;
+
+function readFile(f){
+  const r=new FileReader();
+  r.onload=()=>{try{load(JSON.parse(r.result));}
+                catch(e){alert("That file isn't valid JSON: "+e.message);}};
+  r.readAsText(f);
+}
+$("file").onchange=e=>{if(e.target.files[0])readFile(e.target.files[0]);};
+document.addEventListener("dragover",e=>{e.preventDefault();$("empty").classList.add("drag");});
+document.addEventListener("dragleave",()=>$("empty").classList.remove("drag"));
+document.addEventListener("drop",e=>{e.preventDefault();$("empty").classList.remove("drag");
+  const f=e.dataTransfer.files[0]; if(f) readFile(f);});
+
+/* try the sibling file first, then wait for RDKit either way */
+waitForRDKit().then(()=>{ if(DATA) render(); });
+fetch("./demo_data.json").then(r=>r.ok?r.json():Promise.reject())
+  .then(d=>load(d)).catch(()=>{/* stay on the empty state */});
+</script>
+</body>
+</html>

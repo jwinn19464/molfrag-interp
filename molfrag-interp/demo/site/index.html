@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What is this model looking at?</title>
+<style>
+  :root{--ground:#F6F5F1;--card:#fff;--ink:#1B1F24;--muted:#5B6875;--line:#DDE3E8;
+        --teal:#0F766E;--teal-dk:#0F3D3A;--teal-lt:#ECF6F4;--clay:#C2410C;--clay-lt:#FFF4EC}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ground);color:var(--ink);font-size:15px;line-height:1.5;
+       font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  h1,h2,h3{margin:0;font-weight:650;letter-spacing:-.01em}
+  button,input,select{font:inherit}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  header{background:var(--teal-dk);color:#fff;padding:22px 24px}
+  .wrap{max-width:1180px;margin:0 auto}
+  header h1{font-size:23px}
+  header p{margin:6px 0 0;color:#B9D8D3;font-size:14px;max-width:72ch}
+  header a{color:#9FD5CE}
+  main{padding:22px 24px 70px}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:14px}
+  .panel>h3{padding:13px 16px;border-bottom:1px solid var(--line);font-size:12px;
+            text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+  .ask{padding:16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .ask input[type=text]{flex:1 1 320px;min-width:220px;padding:10px 12px;border:1.5px solid var(--line);
+       border-radius:9px;font-family:ui-monospace,Menlo,monospace;font-size:13.5px}
+  .ask select{padding:10px 12px;border:1.5px solid var(--line);border-radius:9px;background:#fff}
+  .btn{background:var(--teal);color:#fff;border:0;border-radius:9px;padding:10px 18px;
+       font-weight:600;cursor:pointer}
+  .btn:disabled{opacity:.5;cursor:default}
+  .btn.ghost{background:#fff;color:var(--teal);border:1.5px solid var(--teal)}
+  .egs{padding:0 16px 16px;display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+  .egs span{font-size:12.5px;color:var(--muted)}
+  .eg{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 11px;
+      font-size:12.5px;color:var(--teal);cursor:pointer}
+  .eg:hover{background:var(--teal-lt)}
+  .msg{margin:16px 0 0;padding:12px 16px;border-radius:11px;font-size:14px}
+  .msg.err{background:var(--clay-lt);border:1px solid var(--clay);color:#6B3A22}
+  .msg.info{background:var(--teal-lt);border:1px solid var(--teal);color:var(--teal-dk)}
+  .grid{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:18px;margin-top:18px}
+  @media(max-width:980px){.grid{grid-template-columns:1fr}}
+  .struct{padding:14px;text-align:center}
+  .struct svg{max-width:100%;height:auto}
+  .meta{display:flex;flex-wrap:wrap;gap:16px;padding:14px 16px;font-size:13.5px;color:var(--muted)}
+  .meta b{color:var(--ink)}
+  .pos{color:var(--teal)} .neg{color:#9A3412}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;padding:14px 16px}
+  .chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 13px;
+        font-size:13px;color:var(--muted);font-weight:550;cursor:pointer}
+  .chip[aria-pressed=true]{border-color:var(--teal);background:var(--teal);color:#fff}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th{text-align:left;padding:9px 12px;border-bottom:2px solid var(--line);font-size:11.5px;
+     text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+  td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+  tr.sel td{background:var(--teal-lt)}
+  .ftext{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;word-break:break-word}
+  .ftext .grp{color:var(--muted)}
+  .bar{position:relative;display:inline-block;width:96px;height:15px;background:#EFF2F4;
+       border-radius:4px;vertical-align:middle}
+  .bar i{position:absolute;top:0;bottom:0;border-radius:3px}
+  .bar i.p{background:var(--teal)}.bar i.n{background:var(--clay)}
+  .bar .mid{position:absolute;top:-2px;bottom:-2px;left:50%;width:1px;background:#B6C0C9}
+  .shv{font-variant-numeric:tabular-nums;color:var(--muted);font-size:12px;margin-left:6px}
+  .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#DDE3E8;margin-right:3px}
+  .dot.on{background:var(--teal)}
+  .flip{font-size:11px;font-weight:700;color:var(--clay);background:var(--clay-lt);
+        padding:1px 6px;border-radius:999px;margin-left:6px}
+  .rat{padding:16px;white-space:pre-wrap;font-size:13.5px;color:#263038}
+  .note{padding:10px 16px;background:var(--clay-lt);border-top:1px solid var(--line);
+        font-size:12.5px;color:#6B3A22}
+  .spin{display:inline-block;width:13px;height:13px;border:2px solid #ffffff80;
+        border-top-color:#fff;border-radius:50%;animation:s .7s linear infinite;
+        vertical-align:-2px;margin-right:7px}
+  @keyframes s{to{transform:rotate(360deg)}}
+  .hide{display:none!important}
+  footer{padding:0 24px 50px;color:var(--muted);font-size:12.5px}
+  footer a{color:var(--teal)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>What is this model looking at?</h1>
+  <p>Type a molecule. A graph neural network predicts a property from its chemical fragments,
+     and the exact Shapley value of every fragment says which ones the model actually used —
+     computed by running the model on all 2<sup>n</sup> subsets, not estimated.
+     <a href="gallery.html">Browse precomputed examples &rarr;</a></p>
+</div></header>
+
+<main class="wrap">
+  <div class="panel">
+    <div class="ask">
+      <select id="ds" aria-label="Property"></select>
+      <input id="smi" type="text" placeholder="SMILES, e.g. CC(=O)Oc1ccccc1C(=O)O"
+             spellcheck="false" autocomplete="off">
+      <button id="go" class="btn">Analyse</button>
+    </div>
+    <div class="egs" id="egs"><span>Try:</span></div>
+  </div>
+
+  <div id="msg" class="hide"></div>
+
+  <div id="out" class="hide">
+    <div class="grid">
+      <div class="panel struct"><div id="svg"></div>
+        <p id="caption" style="font-size:12.5px;color:var(--muted);margin:6px 0 0"></p></div>
+      <div>
+        <div class="panel">
+          <h3>Prediction</h3>
+          <div class="meta" id="meta"></div>
+          <h3>Highlight fragments chosen by</h3>
+          <div class="chips" id="chips"></div>
+        </div>
+        <div class="panel" style="margin-top:18px">
+          <h3>Ask a language model</h3>
+          <div class="chips">
+            <button id="askBase" class="btn ghost">Explain from text alone</button>
+            <button id="askNarr" class="btn ghost">Narrate the Shapley values</button>
+          </div>
+          <div id="llmOut" class="hide"><div class="rat" id="llmText"></div>
+            <div class="note" id="llmNote"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:18px">
+      <h3 id="tabHead">Fragments</h3>
+      <div style="overflow:auto"><table id="tab"></table></div>
+    </div>
+  </div>
+</main>
+
+<footer class="wrap" id="foot"></footer>
+
+<script>
+"use strict";
+/* Point this at your backend. Empty string = same origin (the server also serves this page). */
+const API = window.MOLFRAG_API || "";
+
+const METHODS = [
+  {k:"shapley",      label:"Shapley (exact)"},
+  {k:"frag_gradcam", label:"Grad-CAM"},
+  {k:"gnnexplainer", label:"GNNExplainer"},
+  {k:"attention",    label:"Model attention"},
+  {k:"claude",       label:"Claude, text only"},
+];
+const EXAMPLES = [
+  ["Aspirin","CC(=O)Oc1ccccc1C(=O)O"],
+  ["Caffeine","Cn1cnc2c1c(=O)n(C)c(=O)n2C"],
+  ["Propranolol","CC(C)NCC(O)COc1cccc2ccccc12"],
+  ["Diazepam","CN1c2ccc(Cl)cc2C(=Nc3ccccc3)CC1=O"],
+  ["Ibuprofen","CC(C)Cc1ccc(cc1)C(C)C(=O)O"],
+];
+
+let A=null, METHOD="shapley", CLAUDE=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function say(kind,text){const m=$("msg");m.className="msg "+kind;m.textContent=text;m.classList.remove("hide");}
+function clearMsg(){$("msg").classList.add("hide");}
+
+async function api(path,body){
+  const r=await fetch(API+path,body?{method:"POST",headers:{"Content-Type":"application/json"},
+                                     body:JSON.stringify(body)}:{});
+  let j=null; try{j=await r.json();}catch(e){}
+  if(!r.ok) throw new Error((j&&(j.detail||j.message))||`${r.status} ${r.statusText}`);
+  return j;
+}
+
+/* --------------------------------------------------------------------- startup */
+(async function init(){
+  $("egs").insertAdjacentHTML("beforeend",
+    EXAMPLES.map(([n,s])=>`<button class="eg" data-s="${esc(s)}">${esc(n)}</button>`).join(""));
+  [...document.querySelectorAll(".eg")].forEach(b=>b.onclick=()=>{$("smi").value=b.dataset.s;run();});
+  try{
+    const d=await api("/api/datasets");
+    $("ds").innerHTML=d.datasets.map(x=>
+      `<option value="${esc(x.name)}" title="${esc(x.positive_means||"")}">${esc(x.name)}</option>`).join("");
+    $("foot").innerHTML=`Fragments come from BRICS. Exact Shapley is capped at `
+      +`${d.max_fragments} fragments, above which enumerating every subset gets expensive. `
+      +`Mode: ${esc(d.mode||"covalent only")}.`;
+    if(!d.datasets.length) say("err","The backend has no trained models loaded yet.");
+  }catch(e){
+    say("err","Can't reach the backend ("+e.message+"). "
+       +"Set window.MOLFRAG_API to your server URL, or browse the precomputed examples.");
+    $("go").disabled=true;
+  }
+})();
+
+/* ----------------------------------------------------------------------- run */
+$("go").onclick=run;
+$("smi").addEventListener("keydown",e=>{if(e.key==="Enter")run();});
+
+async function run(){
+  const smiles=$("smi").value.trim(), dataset=$("ds").value;
+  if(!smiles){say("err","Type a SMILES string first.");return;}
+  clearMsg(); $("go").disabled=true; $("go").innerHTML='<span class="spin"></span>Analysing';
+  CLAUDE=null; $("llmOut").classList.add("hide");
+  try{
+    A=await api("/api/analyze",{smiles,dataset});
+    METHOD=A.shapley?"shapley":"frag_gradcam";
+    $("out").classList.remove("hide");
+    if(A.shapley_skipped) say("info",A.shapley_skipped);
+    render();
+  }catch(e){ say("err",e.message); }
+  finally{ $("go").disabled=false; $("go").textContent="Analyse"; }
+}
+
+/* -------------------------------------------------------------------- render */
+function keepOf(k){
+  if(k==="claude") return CLAUDE&&CLAUDE.keep?CLAUDE.keep:[];
+  return (A.methods[k]&&A.methods[k].keep)||[];
+}
+
+function render(){
+  const avail=METHODS.filter(m=>m.k==="claude"?!!(CLAUDE&&CLAUDE.keep):!!A.methods[m.k]);
+  if(!avail.some(m=>m.k===METHOD)) METHOD=avail[0].k;
+
+  $("chips").innerHTML=avail.map(m=>{
+    const fid=m.k==="claude"?(CLAUDE&&CLAUDE.fidelity):(A.methods[m.k]||{}).fidelity;
+    return `<button class="chip" data-k="${m.k}" aria-pressed="${m.k===METHOD}">${esc(m.label)}`
+      +(fid===undefined?"":`<span style="opacity:.75;margin-left:6px">${fid?"keeps it":"loses it"}</span>`)
+      +`</button>`;}).join("");
+  [...$("chips").querySelectorAll(".chip")].forEach(b=>b.onclick=()=>{METHOD=b.dataset.k;render();});
+
+  $("meta").innerHTML=[
+    `Model says <b class="${A.positive?"pos":"neg"}">${esc(A.label_text)}</b>`,
+    `Score <b>${A.score}</b> (threshold ${A.threshold})`,
+    `Fragments <b>${A.n_fragments}</b>`,
+  ].join("");
+
+  const keep=keepOf(METHOD);
+  const url=`${API}/api/draw?dataset=${encodeURIComponent(A.dataset)}`
+          +`&smiles=${encodeURIComponent(A.input_smiles)}&highlight=${keep.join(",")}`;
+  $("svg").innerHTML=`<img src="${url}" alt="Molecule with highlighted fragments" style="max-width:100%">`;
+  $("caption").textContent=keep.length
+    ? `Highlighted: the ${keep.length} fragment${keep.length>1?"s":""} `
+      +`${METHODS.find(m=>m.k===METHOD).label.toLowerCase()} ranks highest.`
+    : "No fragments selected by this method.";
+
+  drawTable();
+}
+
+function drawTable(){
+  const n=A.n_fragments, sh=A.shapley?A.shapley.scores:null;
+  const mx=sh?Math.max(...sh.map(Math.abs),1e-6):1;
+  const cols=METHODS.filter(m=>m.k==="claude"?!!(CLAUDE&&CLAUDE.keep):!!A.methods[m.k]);
+  const sel=new Set(keepOf(METHOD));
+
+  let head=`<tr><th style="width:34px">#</th><th>Fragment</th>`;
+  if(sh) head+=`<th style="width:190px">Shapley contribution</th>`;
+  head+=`<th style="width:${Math.max(120,cols.length*26)}px">Top-${A.k} by</th></tr>`;
+
+  const rows=A.fragments.map((t,f)=>{
+    const m=t.match(/^(\S+)\s*(.*)$/)||[null,t,""];
+    let bar="";
+    if(sh){
+      const v=sh[f],w=Math.abs(v)/mx*48;
+      bar=`<td><span class="bar"><span class="mid"></span>
+        <i class="${v>=0?"p":"n"}" style="${v>=0?`left:50%;width:${w}%`:`right:50%;width:${w}%`}"></i>
+        </span><span class="shv">${v>=0?"+":""}${v.toFixed(2)}</span>
+        ${A.shapley.removal_flips[f]?`<span class="flip">removing flips it</span>`:""}</td>`;
+    }
+    const dots=cols.map(c=>{
+      const yes=new Set(keepOf(c.k)).has(f);
+      return `<span class="dot ${yes?"on":""}" title="${esc(c.label)}: ${yes?"selected":"not selected"}"></span>`;
+    }).join("");
+    return `<tr class="${sel.has(f)?"sel":""}"><td style="color:var(--muted)">${f+1}</td>
+      <td class="ftext"><b>${esc(m[1])}</b> <span class="grp">${esc(m[2])}</span></td>
+      ${bar}<td>${dots}</td></tr>`;
+  }).join("");
+  $("tab").innerHTML=`<thead>${head}</thead><tbody>${rows}</tbody>`;
+
+  if(CLAUDE&&CLAUDE.keep&&sh){
+    const truth=new Set(sh.map((v,i)=>[v,i]).sort((a,b)=>b[0]-a[0]).slice(0,A.k).map(p=>p[1]));
+    const hit=CLAUDE.keep.filter(f=>truth.has(f)).length;
+    $("tabHead").innerHTML=`Fragments — Claude picked ${CLAUDE.keep.length}, `
+      +`${hit} of which are in the exact Shapley top ${A.k}`;
+  }else{
+    $("tabHead").textContent="Fragments";
+  }
+}
+
+/* -------------------------------------------------------------------- Claude */
+async function ask(mode,btn){
+  if(!A) return;
+  const label=btn.textContent;
+  btn.disabled=true; btn.innerHTML='<span class="spin" style="border-color:#0F766E40;border-top-color:#0F766E"></span>Asking';
+  try{
+    const r=await api("/api/explain",{smiles:A.input_smiles,dataset:A.dataset,mode});
+    $("llmOut").classList.remove("hide");
+    $("llmText").textContent=r.text;
+    $("llmNote").textContent=r.note+"  Model: "+r.model
+      +(r.hallucinated?`  ${r.hallucinated} fragment number(s) it invented were dropped.`:"");
+    if(mode==="baseline"){ CLAUDE=r; METHOD="claude"; }
+    render();
+  }catch(e){ say("err",e.message); }
+  finally{ btn.disabled=false; btn.textContent=label; }
+}
+$("askBase").onclick=e=>ask("baseline",e.currentTarget);
+$("askNarr").onclick=e=>ask("narrate",e.currentTarget);
+</script>
+</body>
+</html>
