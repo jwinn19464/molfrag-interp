@@ -1,0 +1,15 @@
+dataset,method,molecules_with_counterions,pct_explanations_including_counterion,pct_counterion_nodes_selected,base_rate_counterion_fraction_%
+BBBP,gspell,4,25.0,25.0,17.5
+BBBP,llm,4,0.0,0.0,17.5
+BBBP,gnnexp,4,50.0,50.0,17.5
+BBBP,gnnexp_k,4,100.0,100.0,17.5
+BBBP,frag_gradcam,4,100.0,100.0,17.5
+BBBP,attention,4,75.0,75.0,17.5
+BBBP,atom_gradcam,4,100.0,100.0,17.5
+CLINTOX,gspell,1,100.0,100.0,50.0
+CLINTOX,llm,1,100.0,100.0,50.0
+CLINTOX,gnnexp,1,100.0,33.33333333333333,50.0
+CLINTOX,gnnexp_k,1,100.0,100.0,50.0
+CLINTOX,frag_gradcam,1,100.0,100.0,50.0
+CLINTOX,attention,1,100.0,100.0,50.0
+CLINTOX,atom_gradcam,1,100.0,100.0,50.0
