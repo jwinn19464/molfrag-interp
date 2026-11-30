@@ -1,0 +1,97 @@
+group,mean,sem,count,dataset,mode
+azetidine ring,1.9499055,0.42039824,7,BBBP,covalent only
+cyclohexene,1.8125906,0.4771406,5,BBBP,covalent only
+pyrrole ring,1.7619038,0.37196586,10,BBBP,covalent only
+tetrahydrofuran ring,1.719398,0.16785662,6,BBBP,covalent only
+5-membered aliphatic O-heterocycle,1.5917296,0.21169652,5,BBBP,covalent only
+pyridine ring,1.4316602,0.12610479,26,BBBP,covalent only
+benzene ring,1.331954,0.06460575,144,BBBP,covalent only
+cyclopentane,1.3038598,0.13024275,12,BBBP,covalent only
+part of ketone,1.2802516,0.08855832,6,BBBP,covalent only
+furan ring,1.201274,0.2574229,7,BBBP,covalent only
+cyclohexane,1.1851443,0.20780645,11,BBBP,covalent only
+piperidine ring,1.1112648,0.12646799,25,BBBP,covalent only
+piperazine ring,3.8923163,1.035391,5,BACE,covalent only
+cyclobutane,2.784072,0.11664524,11,BACE,covalent only
+quaternary nitrogen,2.5030184,0.9357546,9,BACE,covalent only
+aliphatic hydroxyl,2.2509937,0.21665646,75,BACE,covalent only
+part of amide,1.7647394,0.16717812,148,BACE,covalent only
+pyrazole ring,1.5653998,0.5968014,5,BACE,covalent only
+thiophene ring,1.308846,0.27704683,9,BACE,covalent only
+5-membered aliphatic N-heterocycle,1.27938,0.17294444,21,BACE,covalent only
+nitrogen linker atom,1.0506797,0.09839725,192,BACE,covalent only
+pyridine ring,1.0082533,0.2543669,39,BACE,covalent only
+sulfonyl,0.9483299,0.30966866,16,BACE,covalent only
+pyrrolidine ring,0.8424026,0.18372996,35,BACE,covalent only
+pyridine ring,1.6322603,0.46795484,5,ESOL,covalent only
+pyrimidine ring,1.4440235,0.28963208,5,ESOL,covalent only
+aliphatic hydroxyl,1.4403212,0.22830066,17,ESOL,covalent only
+benzene ring,1.2169586,0.08195652,70,ESOL,covalent only
+alkyl halide,1.2144611,0.1518828,5,ESOL,covalent only
+cyclopentane,1.1439482,0.09524231,7,ESOL,covalent only
+alkyl chain,0.98788184,0.15802571,19,ESOL,covalent only
+tetrahydropyran ring,0.7999228,0.19642341,9,ESOL,covalent only
+part of methoxy,0.7776267,0.14120883,7,ESOL,covalent only
+tetrahydrofuran ring,0.5213539,0.1576422,6,ESOL,covalent only
+part of amide,0.50444543,0.17557238,6,ESOL,covalent only
+part of ester,0.33889812,0.09537746,9,ESOL,covalent only
+piperidine ring,3.4310617,0.37886888,17,CLINTOX,covalent only
+piperazine ring,2.9312935,0.578879,9,CLINTOX,covalent only
+carboxylate,2.385834,0.24126682,17,CLINTOX,covalent only
+guanidine,2.2469196,0.18318798,5,CLINTOX,covalent only
+pyrrolidine ring,2.100869,0.6405734,10,CLINTOX,covalent only
+nitrogen linker atom,1.8859092,0.19570063,39,CLINTOX,covalent only
+imidazole ring,1.6264073,0.36785075,12,CLINTOX,covalent only
+5-membered aliphatic N-heterocycle,1.5121601,0.31399122,13,CLINTOX,covalent only
+5-membered aromatic N-heterocycle,1.4012192,0.2018516,10,CLINTOX,covalent only
+aliphatic carboxylic acid,1.3245376,0.3488441,9,CLINTOX,covalent only
+tetrahydropyran ring,1.239663,0.3803574,5,CLINTOX,covalent only
+primary amide,1.2241865,0.33148062,7,CLINTOX,covalent only
+trifluoromethyl,2.071875,0.41169906,5,BBBP,covalent + ions
+azetidine ring,1.7877262,0.8261053,7,BBBP,covalent + ions
+sulfur linker atom,1.5273614,0.5610391,8,BBBP,covalent + ions
+carbon linker atom,1.5191276,0.20207496,45,BBBP,covalent + ions
+benzene ring,1.4112668,0.103910424,144,BBBP,covalent + ions
+pyrrolidine ring,1.3611706,0.26072446,17,BBBP,covalent + ions
+thiophene ring,1.3261735,0.5678283,5,BBBP,covalent + ions
+part of aniline (aryl amine,1.3195044,0.37521493,6,BBBP,covalent + ions
+part of methoxy,1.2201082,0.178424,38,BBBP,covalent + ions
+oxygen linker atom,1.1834983,0.1896136,49,BBBP,covalent + ions
+piperidine ring,1.1585736,0.23093136,25,BBBP,covalent + ions
+carboxylic acid,1.153984,0.16505075,13,BBBP,covalent + ions
+aliphatic hydroxyl,2.8581195,0.21246183,75,BACE,covalent + ions
+part of alkyl carbamate,2.5818849,0.31346157,5,BACE,covalent + ions
+oxygen linker atom,1.6543822,0.25071403,22,BACE,covalent + ions
+part of amide,1.4638516,0.11314705,148,BACE,covalent + ions
+piperazine ring,1.4390881,0.14297558,5,BACE,covalent + ions
+quaternary nitrogen,1.3770854,0.44274244,9,BACE,covalent + ions
+nitrogen linker atom,1.2709416,0.06355633,192,BACE,covalent + ions
+part of ester,1.1869024,0.26075578,12,BACE,covalent + ions
+pyrrolidine ring,1.1123194,0.15959653,35,BACE,covalent + ions
+pyrazole ring,1.0845062,0.37443316,5,BACE,covalent + ions
+5-membered aliphatic N-heterocycle,1.0288728,0.23672804,21,BACE,covalent + ions
+aliphatic carboxylic acid,0.9960538,0.35985088,8,BACE,covalent + ions
+pyridine ring,1.3761575,0.47828212,5,ESOL,covalent + ions
+alkyl halide,1.2174323,0.083279796,5,ESOL,covalent + ions
+pyrimidine ring,1.1938212,0.061775606,5,ESOL,covalent + ions
+alkyl chain,1.1803471,0.20620584,19,ESOL,covalent + ions
+aliphatic hydroxyl,1.1650194,0.12116198,17,ESOL,covalent + ions
+cyclopentane,1.0341331,0.022564849,7,ESOL,covalent + ions
+benzene ring,1.0110732,0.07974836,70,ESOL,covalent + ions
+tetrahydrofuran ring,0.91046613,0.15967198,6,ESOL,covalent + ions
+tetrahydropyran ring,0.858147,0.11006576,9,ESOL,covalent + ions
+part of methoxy,0.779888,0.07098233,7,ESOL,covalent + ions
+nitrogen linker atom,0.7119118,0.07275408,15,ESOL,covalent + ions
+part of amide,0.64071006,0.1288497,6,ESOL,covalent + ions
+carboxylate,3.2922504,0.4552566,20,CLINTOX,covalent + ions
+piperidine ring,3.0548368,0.37027106,17,CLINTOX,covalent + ions
+piperazine ring,2.9837554,0.36043552,9,CLINTOX,covalent + ions
+aliphatic carboxylic acid,2.8643506,0.5700264,9,CLINTOX,covalent + ions
+guanidine,1.7898235,0.1781565,5,CLINTOX,covalent + ions
+tetrahydropyran ring,1.7545602,0.88260025,5,CLINTOX,covalent + ions
+azetidine ring,1.6905462,0.6514749,6,CLINTOX,covalent + ions
+imidazole ring,1.6607776,0.280017,12,CLINTOX,covalent + ions
+5-membered aliphatic N-heterocycle,1.5168278,0.31375358,13,CLINTOX,covalent + ions
+part of ester,1.4809886,0.23072982,13,CLINTOX,covalent + ions
+pyrrolidine ring,1.4756594,0.58799595,10,CLINTOX,covalent + ions
+primary amide,1.410266,0.34112188,7,CLINTOX,covalent + ions
