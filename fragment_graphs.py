@@ -36,7 +36,19 @@ DATASETS = {
     "BBBP": ("load_bbbp", "classification"),
     "BACE": ("load_bace_classification", "classification"),
     "ESOL": ("load_delaney", "regression"),
+    # Multi-task MoleculeNet sets, reduced to ONE binary assay each (see CSV_COLUMNS).
+    # The explanation question ("which fragments support this prediction") is only
+    # well posed for a single prediction, so each task is treated as its own dataset.
+    "CLINTOX": ("load_clintox", "classification"),
+    "SIDER": ("load_sider", "classification"),
+    "TOX21": ("load_tox21", "classification"),
+    "FREESOLV": ("load_freesolv", "regression"),
+    "LIPO": ("load_lipo", "regression"),
 }
+
+# Datasets whose CSV holds several assays: the DeepChem loader would silently return
+# the first task, which need not be the one named in CSV_COLUMNS, so a local CSV is required.
+MULTITASK = {"CLINTOX", "SIDER", "TOX21"}
 MAX_FRAGMENTS_FOR_EXACT_SHAPLEY = 12
 FP_BITS = 512
 
@@ -359,6 +371,11 @@ CSV_COLUMNS = {
     "BBBP": ("smiles", "p_np"),
     "BACE": ("mol", "Class"),
     "ESOL": ("smiles", "measured log solubility in mols per litre"),
+    "CLINTOX": ("smiles", "CT_TOX"),
+    "SIDER": ("smiles", "Hepatobiliary disorders"),
+    "TOX21": ("smiles", "SR-MMP"),
+    "FREESOLV": ("smiles", "expt"),
+    "LIPO": ("smiles", "exp"),
 }
 
 
@@ -387,9 +404,18 @@ def scaffold_split(smiles_list, frac_train=0.8, frac_valid=0.1):
 
 
 def load_split_csv(name, csv_path):
-    """Load a MoleculeNet CSV you already have and scaffold-split it locally."""
+    """Load a MoleculeNet CSV you already have and scaffold-split it locally.
+
+    Tox21, SIDER and ClinTox leave a cell blank when a compound was not run in that
+    assay, and a few of the CSVs list a molecule twice, so both are dropped before the
+    split: a missing label is not a negative, and a duplicate would straddle the split.
+    """
     smi_col, y_col = CSV_COLUMNS[name]
     df = pd.read_csv(csv_path)
+    n_raw = len(df)
+    df = df[[smi_col, y_col]].dropna().drop_duplicates(subset=smi_col)
+    if len(df) < n_raw:
+        print(f"  {name}: {n_raw} rows -> {len(df)} with a {y_col} label and no duplicate")
     smiles, ys = df[smi_col].astype(str).tolist(), df[y_col].tolist()
     idx = scaffold_split(smiles)
     splits = {s: [(smiles[i], ys[i]) for i in ids]
@@ -404,6 +430,11 @@ def load_split(name):
     """MoleculeNet via DeepChem with a scaffold split, or a local CSV if given."""
     if name in CSV_PATHS:
         return load_split_csv(name, CSV_PATHS[name])
+    if name in MULTITASK:
+        raise ValueError(
+            f"{name} has several assay columns and the DeepChem loader would return the first "
+            f"one, not {CSV_COLUMNS[name][1]!r}. Pass the CSV instead: "
+            f"prepare_data.py --datasets {name} --data_dir <folder>.")
     import deepchem as dc
     loader_name, task_type = DATASETS[name]
     tasks, (train, valid, test), _ = getattr(dc.molnet, loader_name)(

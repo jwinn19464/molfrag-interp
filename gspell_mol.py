@@ -35,6 +35,18 @@ TASK_TEXT = {
     # Regression: the prediction is turned into a class at the training-set median
     "ESOL": ("is more water-soluble than the median compound in the dataset",
              "is less water-soluble than the median compound in the dataset"),
+    "CLINTOX": ("failed clinical trials for toxicity reasons",
+                "did not fail clinical trials for toxicity reasons"),
+    "SIDER": ("causes hepatobiliary side effects",
+              "does not cause hepatobiliary side effects"),
+    "TOX21": ("is active in the SR-MMP mitochondrial membrane potential assay",
+              "is not active in the SR-MMP mitochondrial membrane potential assay"),
+    "FREESOLV": ("has a higher (less negative) hydration free energy than the median compound "
+                 "in the dataset",
+                 "has a lower (more negative) hydration free energy than the median compound "
+                 "in the dataset"),
+    "LIPO": ("is more lipophilic than the median compound in the dataset",
+             "is less lipophilic than the median compound in the dataset"),
 }
 
 SYSTEM_PROMPT = (

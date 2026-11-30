@@ -31,6 +31,32 @@ python run_gspell.py --dataset BBBP --n_eval 30   # explanations + fidelity/size
 
 If you already have the CSVs, you can run `prepare_data.py --data_dir <folder>` and it will use those instead of downloading them again.
 
+## Datasets
+
+Eight MoleculeNet sets, each reduced to a single prediction task:
+
+| Name | Task | Label column | Note |
+|---|---|---|---|
+| `BBBP` | classification | `p_np` | blood-brain barrier penetration |
+| `BACE` | classification | `Class` | BACE-1 inhibition |
+| `CLINTOX` | classification | `CT_TOX` | clinical trial toxicity; heavily imbalanced |
+| `SIDER` | classification | `Hepatobiliary disorders` | one of 27 side-effect tasks |
+| `TOX21` | classification | `SR-MMP` | one of 12 assays; blanks mean "not tested", not negative |
+| `ESOL` | regression | `measured log solubility in mols per litre` | water solubility |
+| `FREESOLV` | regression | `expt` | hydration free energy |
+| `LIPO` | regression | `exp` | lipophilicity (logD) |
+
+ClinTox, SIDER and Tox21 are multi-task (several independent binary assays per molecule),
+not multi-class. Each is reduced to one assay, chosen in `CSV_COLUMNS`, because "which
+fragments support this prediction" is only well posed for a single prediction. Change the
+column there to run a different assay; the same CSV can be registered twice under two names
+to compare assays. Rows with a blank label for the chosen assay, and duplicate SMILES, are
+dropped before the scaffold split.
+
+Because the DeepChem loaders would return the first task rather than the one named in
+`CSV_COLUMNS`, the three multi-task sets require a local CSV and raise a clear error
+otherwise. `prepare_data.py` downloads all of them.
+
 **Ionic mode.** If you add `--ionic` to `prepare_data.py`, `train_gin.py` and `run_gspell.py`, the counter-ions will be kept as graph nodes instead of getting removed. The outputs for this go into `frag_graphs_ions/` and `checkpoints_ions/`, so that way both modes can be compared with each other.
 
 All of the same steps are also in the Colab notebooks in `notebooks/`. **`run_all.ipynb` runs everything in one session** (data, models, diagnostics, LLM explanations, tables, figures, and export). It skips anything that was already done, so if Colab disconnects you can just rerun it. The other notebooks below are the same stages but split up:

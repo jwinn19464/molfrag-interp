@@ -22,18 +22,33 @@ URLS = {
     "BBBP": "https://deepchemdata.s3-us-west-1.amazonaws.com/datasets/BBBP.csv",
     "BACE": "https://deepchemdata.s3-us-west-1.amazonaws.com/datasets/bace.csv",
     "ESOL": "https://deepchemdata.s3-us-west-1.amazonaws.com/datasets/delaney-processed.csv",
+    "CLINTOX": "https://deepchemdata.s3-us-west-1.amazonaws.com/datasets/clintox.csv.gz",
+    "SIDER": "https://deepchemdata.s3-us-west-1.amazonaws.com/datasets/sider.csv.gz",
+    "TOX21": "https://deepchemdata.s3-us-west-1.amazonaws.com/datasets/tox21.csv.gz",
+    "FREESOLV": "https://deepchemdata.s3-us-west-1.amazonaws.com/datasets/SAMPL.csv",
+    "LIPO": "https://deepchemdata.s3-us-west-1.amazonaws.com/datasets/Lipophilicity.csv",
 }
 # File names tried, in order, when --data_dir is given
 LOCAL_NAMES = {
     "BBBP": ["BBBP.csv", "bbbp.csv"],
     "BACE": ["bace.csv", "BACE.csv"],
     "ESOL": ["esol.csv", "ESOL.csv", "delaney-processed.csv", "delaney.csv"],
+    "CLINTOX": ["clintox.csv.gz", "clintox.csv"],
+    "SIDER": ["sider.csv.gz", "sider.csv"],
+    "TOX21": ["tox21.csv.gz", "tox21.csv"],
+    "FREESOLV": ["SAMPL.csv", "freesolv.csv", "FreeSolv.csv"],
+    "LIPO": ["Lipophilicity.csv", "lipo.csv", "lipophilicity.csv"],
 }
 LABEL_CANDIDATES = {
     "BBBP": ["p_np", "label", "y"],
     "BACE": ["Class", "class", "label", "y"],
     "ESOL": ["measured log solubility in mols per litre", "logSolubility", "measured_log_solubility",
              "logS", "solubility", "y"],
+    "CLINTOX": ["CT_TOX", "FDA_APPROVED"],
+    "SIDER": ["Hepatobiliary disorders"],
+    "TOX21": ["SR-MMP", "NR-AR", "SR-p53", "NR-AhR"],
+    "FREESOLV": ["expt", "y"],
+    "LIPO": ["exp", "y"],
 }
 
 
