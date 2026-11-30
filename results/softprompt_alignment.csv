@@ -1,0 +1,9 @@
+dataset,mode,mean_cosine
+BBBP,covalent only,0.8556298613548279
+BACE,covalent only,0.8652430772781372
+ESOL,covalent only,0.8013415336608887
+CLINTOX,covalent only,0.8208177089691162
+BBBP,covalent + ions,0.836368978023529
+BACE,covalent + ions,0.8907354474067688
+ESOL,covalent + ions,0.7957234978675842
+CLINTOX,covalent + ions,0.8322651386260986
