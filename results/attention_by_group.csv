@@ -1,8 +1,8 @@
 group,mean,sem,count,dataset,mode
 azetidine ring,1.9499055,0.42039824,7,BBBP,covalent only
-cyclohexene,1.8125906,0.4771406,5,BBBP,covalent only
-pyrrole ring,1.7619038,0.37196586,10,BBBP,covalent only
-tetrahydrofuran ring,1.719398,0.16785662,6,BBBP,covalent only
+cyclohexene,1.8125904,0.47714052,5,BBBP,covalent only
+pyrrole ring,1.761904,0.37196591,10,BBBP,covalent only
+tetrahydrofuran ring,1.719398,0.16785663,6,BBBP,covalent only
 5-membered aliphatic O-heterocycle,1.5917296,0.21169652,5,BBBP,covalent only
 pyridine ring,1.4316602,0.12610479,26,BBBP,covalent only
 benzene ring,1.331954,0.06460575,144,BBBP,covalent only
@@ -10,17 +10,17 @@ cyclopentane,1.3038598,0.13024275,12,BBBP,covalent only
 part of ketone,1.2802516,0.08855832,6,BBBP,covalent only
 furan ring,1.201274,0.2574229,7,BBBP,covalent only
 cyclohexane,1.1851443,0.20780645,11,BBBP,covalent only
-piperidine ring,1.1112648,0.12646799,25,BBBP,covalent only
+piperidine ring,1.1112648,0.12646797,25,BBBP,covalent only
 piperazine ring,3.8923163,1.035391,5,BACE,covalent only
-cyclobutane,2.784072,0.11664524,11,BACE,covalent only
+cyclobutane,2.7840717,0.11664522,11,BACE,covalent only
 quaternary nitrogen,2.5030184,0.9357546,9,BACE,covalent only
 aliphatic hydroxyl,2.2509937,0.21665646,75,BACE,covalent only
 part of amide,1.7647394,0.16717812,148,BACE,covalent only
-pyrazole ring,1.5653998,0.5968014,5,BACE,covalent only
+pyrazole ring,1.5653998,0.59680146,5,BACE,covalent only
 thiophene ring,1.308846,0.27704683,9,BACE,covalent only
 5-membered aliphatic N-heterocycle,1.27938,0.17294444,21,BACE,covalent only
 nitrogen linker atom,1.0506797,0.09839725,192,BACE,covalent only
-pyridine ring,1.0082533,0.2543669,39,BACE,covalent only
+pyridine ring,1.0082535,0.25436693,39,BACE,covalent only
 sulfonyl,0.9483299,0.30966866,16,BACE,covalent only
 pyrrolidine ring,0.8424026,0.18372996,35,BACE,covalent only
 pyridine ring,1.6322603,0.46795484,5,ESOL,covalent only
@@ -30,9 +30,9 @@ benzene ring,1.2169586,0.08195652,70,ESOL,covalent only
 alkyl halide,1.2144611,0.1518828,5,ESOL,covalent only
 cyclopentane,1.1439482,0.09524231,7,ESOL,covalent only
 alkyl chain,0.98788184,0.15802571,19,ESOL,covalent only
-tetrahydropyran ring,0.7999228,0.19642341,9,ESOL,covalent only
+tetrahydropyran ring,0.7999228,0.1964234,9,ESOL,covalent only
 part of methoxy,0.7776267,0.14120883,7,ESOL,covalent only
-tetrahydrofuran ring,0.5213539,0.1576422,6,ESOL,covalent only
+tetrahydrofuran ring,0.52135396,0.15764222,6,ESOL,covalent only
 part of amide,0.50444543,0.17557238,6,ESOL,covalent only
 part of ester,0.33889812,0.09537746,9,ESOL,covalent only
 piperidine ring,3.4310617,0.37886888,17,CLINTOX,covalent only
@@ -43,44 +43,84 @@ pyrrolidine ring,2.100869,0.6405734,10,CLINTOX,covalent only
 nitrogen linker atom,1.8859092,0.19570063,39,CLINTOX,covalent only
 imidazole ring,1.6264073,0.36785075,12,CLINTOX,covalent only
 5-membered aliphatic N-heterocycle,1.5121601,0.31399122,13,CLINTOX,covalent only
-5-membered aromatic N-heterocycle,1.4012192,0.2018516,10,CLINTOX,covalent only
+5-membered aromatic N-heterocycle,1.4012191,0.20185158,10,CLINTOX,covalent only
 aliphatic carboxylic acid,1.3245376,0.3488441,9,CLINTOX,covalent only
-tetrahydropyran ring,1.239663,0.3803574,5,CLINTOX,covalent only
+tetrahydropyran ring,1.2396632,0.3803574,5,CLINTOX,covalent only
 primary amide,1.2241865,0.33148062,7,CLINTOX,covalent only
+5-membered aromatic N-heterocycle,3.5030346,1.0659575,10,SIDER,covalent only
+part of ketone,2.537689,0.24774137,5,SIDER,covalent only
+tetrahydropyran ring,2.5210516,0.51888615,21,SIDER,covalent only
+part of amide,2.3900845,0.29512823,233,SIDER,covalent only
+pyridine ring,1.9897645,0.32186908,15,SIDER,covalent only
+imidazole ring,1.580861,0.23346123,23,SIDER,covalent only
+thiazole ring,1.5400146,0.79603505,6,SIDER,covalent only
+pyrimidine ring,1.4602498,0.42712733,5,SIDER,covalent only
+5-membered aliphatic N-heterocycle,1.4094069,0.51900333,7,SIDER,covalent only
+tetrahydrofuran ring,1.2141712,0.5246549,5,SIDER,covalent only
+carboxylic acid,1.1300653,0.19935992,12,SIDER,covalent only
+part of ester,1.1285028,0.29919806,22,SIDER,covalent only
+sulfonic acid,3.0998874,0.06133301,5,TOX21,covalent only
+aliphatic carboxylic acid,2.1896076,0.283917,25,TOX21,covalent only
+carboxylate,1.9111626,0.26824006,8,TOX21,covalent only
+primary amide,1.9031826,0.38761136,20,TOX21,covalent only
+pyridazine ring,1.8630161,0.36094713,6,TOX21,covalent only
+part of ketone,1.8029581,0.09506026,28,TOX21,covalent only
+5-membered aromatic N-heterocycle,1.7133906,0.18238232,21,TOX21,covalent only
+carboxylic acid,1.7125793,0.14560741,27,TOX21,covalent only
+thiazolidine ring,1.7066339,0.39478892,6,TOX21,covalent only
+triazine ring,1.5705909,0.69763035,6,TOX21,covalent only
+primary amine,1.5645663,0.28701818,5,TOX21,covalent only
+nitrogen linker atom,1.4119437,0.058190063,204,TOX21,covalent only
+imidazole ring,1.1382769,0.13827698,5,FREESOLV,covalent only
+alkyl chain,0.8464104,0.049006365,13,FREESOLV,covalent only
+benzene ring,0.8429511,0.08522555,18,FREESOLV,covalent only
+nitrogen linker atom,0.75965714,0.13033444,8,FREESOLV,covalent only
+carboxylic acid,2.3685598,0.25354314,16,LIPO,covalent only
+5-membered aliphatic N/O-heterocycle,2.1104474,0.2697399,5,LIPO,covalent only
+aliphatic carboxylic acid,1.6705774,0.09199923,9,LIPO,covalent only
+part of tertiary amine,1.5132529,0.40555856,7,LIPO,covalent only
+pyrazine ring,1.5094446,0.23718126,5,LIPO,covalent only
+part of ketone,1.4799625,0.13703,13,LIPO,covalent only
+furan ring,1.3790488,0.23650675,12,LIPO,covalent only
+cyclohexene,1.3677979,0.44280532,5,LIPO,covalent only
+trifluoromethyl,1.3450018,0.14553142,20,LIPO,covalent only
+part of secondary amine,1.3351425,0.07509237,6,LIPO,covalent only
+tetrahydropyran ring,1.3166399,0.48168233,5,LIPO,covalent only
+pyrrole ring,1.3145239,0.12647592,31,LIPO,covalent only
 trifluoromethyl,2.071875,0.41169906,5,BBBP,covalent + ions
-azetidine ring,1.7877262,0.8261053,7,BBBP,covalent + ions
+azetidine ring,1.7877262,0.82610524,7,BBBP,covalent + ions
 sulfur linker atom,1.5273614,0.5610391,8,BBBP,covalent + ions
 carbon linker atom,1.5191276,0.20207496,45,BBBP,covalent + ions
 benzene ring,1.4112668,0.103910424,144,BBBP,covalent + ions
-pyrrolidine ring,1.3611706,0.26072446,17,BBBP,covalent + ions
-thiophene ring,1.3261735,0.5678283,5,BBBP,covalent + ions
+pyrrolidine ring,1.3611706,0.26072448,17,BBBP,covalent + ions
+thiophene ring,1.3261737,0.56782836,5,BBBP,covalent + ions
 part of aniline (aryl amine,1.3195044,0.37521493,6,BBBP,covalent + ions
-part of methoxy,1.2201082,0.178424,38,BBBP,covalent + ions
+part of methoxy,1.2201082,0.17842399,38,BBBP,covalent + ions
 oxygen linker atom,1.1834983,0.1896136,49,BBBP,covalent + ions
 piperidine ring,1.1585736,0.23093136,25,BBBP,covalent + ions
 carboxylic acid,1.153984,0.16505075,13,BBBP,covalent + ions
-aliphatic hydroxyl,2.8581195,0.21246183,75,BACE,covalent + ions
-part of alkyl carbamate,2.5818849,0.31346157,5,BACE,covalent + ions
+aliphatic hydroxyl,2.8581195,0.21246181,75,BACE,covalent + ions
+part of alkyl carbamate,2.5818849,0.31346148,5,BACE,covalent + ions
 oxygen linker atom,1.6543822,0.25071403,22,BACE,covalent + ions
-part of amide,1.4638516,0.11314705,148,BACE,covalent + ions
-piperazine ring,1.4390881,0.14297558,5,BACE,covalent + ions
+part of amide,1.4638516,0.11314704,148,BACE,covalent + ions
+piperazine ring,1.4390881,0.14297552,5,BACE,covalent + ions
 quaternary nitrogen,1.3770854,0.44274244,9,BACE,covalent + ions
 nitrogen linker atom,1.2709416,0.06355633,192,BACE,covalent + ions
 part of ester,1.1869024,0.26075578,12,BACE,covalent + ions
 pyrrolidine ring,1.1123194,0.15959653,35,BACE,covalent + ions
 pyrazole ring,1.0845062,0.37443316,5,BACE,covalent + ions
-5-membered aliphatic N-heterocycle,1.0288728,0.23672804,21,BACE,covalent + ions
-aliphatic carboxylic acid,0.9960538,0.35985088,8,BACE,covalent + ions
+5-membered aliphatic N-heterocycle,1.0288727,0.23672803,21,BACE,covalent + ions
+aliphatic carboxylic acid,0.99605376,0.35985088,8,BACE,covalent + ions
 pyridine ring,1.3761575,0.47828212,5,ESOL,covalent + ions
 alkyl halide,1.2174323,0.083279796,5,ESOL,covalent + ions
 pyrimidine ring,1.1938212,0.061775606,5,ESOL,covalent + ions
 alkyl chain,1.1803471,0.20620584,19,ESOL,covalent + ions
-aliphatic hydroxyl,1.1650194,0.12116198,17,ESOL,covalent + ions
+aliphatic hydroxyl,1.1650195,0.12116199,17,ESOL,covalent + ions
 cyclopentane,1.0341331,0.022564849,7,ESOL,covalent + ions
 benzene ring,1.0110732,0.07974836,70,ESOL,covalent + ions
-tetrahydrofuran ring,0.91046613,0.15967198,6,ESOL,covalent + ions
+tetrahydrofuran ring,0.9104662,0.159672,6,ESOL,covalent + ions
 tetrahydropyran ring,0.858147,0.11006576,9,ESOL,covalent + ions
-part of methoxy,0.779888,0.07098233,7,ESOL,covalent + ions
+part of methoxy,0.77988786,0.07098233,7,ESOL,covalent + ions
 nitrogen linker atom,0.7119118,0.07275408,15,ESOL,covalent + ions
 part of amide,0.64071006,0.1288497,6,ESOL,covalent + ions
 carboxylate,3.2922504,0.4552566,20,CLINTOX,covalent + ions
@@ -88,10 +128,50 @@ piperidine ring,3.0548368,0.37027106,17,CLINTOX,covalent + ions
 piperazine ring,2.9837554,0.36043552,9,CLINTOX,covalent + ions
 aliphatic carboxylic acid,2.8643506,0.5700264,9,CLINTOX,covalent + ions
 guanidine,1.7898235,0.1781565,5,CLINTOX,covalent + ions
-tetrahydropyran ring,1.7545602,0.88260025,5,CLINTOX,covalent + ions
+tetrahydropyran ring,1.7545607,0.8826007,5,CLINTOX,covalent + ions
 azetidine ring,1.6905462,0.6514749,6,CLINTOX,covalent + ions
 imidazole ring,1.6607776,0.280017,12,CLINTOX,covalent + ions
 5-membered aliphatic N-heterocycle,1.5168278,0.31375358,13,CLINTOX,covalent + ions
 part of ester,1.4809886,0.23072982,13,CLINTOX,covalent + ions
 pyrrolidine ring,1.4756594,0.58799595,10,CLINTOX,covalent + ions
 primary amide,1.410266,0.34112188,7,CLINTOX,covalent + ions
+part of ketone,1.80669,0.1684728,5,SIDER,covalent + ions
+thiol,1.5948592,0.0360839,6,SIDER,covalent + ions
+pyridine ring,1.5182887,0.14692947,15,SIDER,covalent + ions
+pyrimidine ring,1.4260167,0.104774185,5,SIDER,covalent + ions
+oxygen linker atom,1.3831991,0.11966201,59,SIDER,covalent + ions
+thiazole ring,1.3280469,0.11122832,6,SIDER,covalent + ions
+part of amide,1.3073092,0.030502506,233,SIDER,covalent + ions
+primary amine,1.2157651,0.19446291,34,SIDER,covalent + ions
+5-membered aromatic N-heterocycle,1.173788,0.18290125,10,SIDER,covalent + ions
+imine,1.1475877,0.1077233,5,SIDER,covalent + ions
+tetrahydropyran ring,1.0432098,0.10586627,21,SIDER,covalent + ions
+benzene ring,1.0421205,0.041752834,136,SIDER,covalent + ions
+disulfide,1.7490511,0.5319339,5,TOX21,covalent + ions
+primary amine,1.7075132,0.42879745,5,TOX21,covalent + ions
+part of tertiary amine,1.707384,0.21187967,17,TOX21,covalent + ions
+sulfonic acid,1.6192787,0.16106695,5,TOX21,covalent + ions
+part of ketone,1.5680912,0.0995372,28,TOX21,covalent + ions
+nitrogen linker atom,1.4735261,0.044444844,204,TOX21,covalent + ions
+part of alkene,1.4158796,0.14590174,26,TOX21,covalent + ions
+oxygen linker atom,1.4076898,0.05459734,205,TOX21,covalent + ions
+oxirane ring,1.3850383,0.15835722,18,TOX21,covalent + ions
+primary amide,1.3497045,0.11410858,20,TOX21,covalent + ions
+piperazine ring,1.3128008,0.19756769,30,TOX21,covalent + ions
+carbon linker atom,1.2899284,0.06233327,113,TOX21,covalent + ions
+imidazole ring,1.1205934,0.12059343,5,FREESOLV,covalent + ions
+benzene ring,0.9601896,0.11461991,18,FREESOLV,covalent + ions
+nitrogen linker atom,0.8876725,0.11254011,8,FREESOLV,covalent + ions
+alkyl chain,0.73127264,0.09252068,13,FREESOLV,covalent + ions
+carboxylic acid,2.8944798,0.25447994,16,LIPO,covalent + ions
+aliphatic carboxylic acid,2.108554,0.16824383,9,LIPO,covalent + ions
+5-membered aliphatic N/O-heterocycle,1.7836434,0.24373873,5,LIPO,covalent + ions
+furan ring,1.710852,0.22831914,12,LIPO,covalent + ions
+trifluoromethyl,1.6000488,0.17278044,20,LIPO,covalent + ions
+cyclohexene,1.5979662,0.49918202,5,LIPO,covalent + ions
+part of tertiary amine,1.5581495,0.38045746,7,LIPO,covalent + ions
+part of secondary amine,1.5489222,0.14096019,6,LIPO,covalent + ions
+pyrazine ring,1.5349805,0.41284794,5,LIPO,covalent + ions
+tetrahydropyran ring,1.5320293,0.5810605,5,LIPO,covalent + ions
+pyrrolidine ring,1.5065185,0.15462418,29,LIPO,covalent + ions
+thiazole ring,1.3955709,0.16333252,28,LIPO,covalent + ions
