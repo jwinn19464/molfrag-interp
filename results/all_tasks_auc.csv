@@ -1,33 +1,33 @@
 dataset,task,molecules,pct_positive,test_auc
-CLINTOX,FDA_APPROVED,1480,93.6,0.8641
 CLINTOX,CT_TOX,1480,7.6,0.7138
-SIDER,Hepatobiliary disorders,1427,52.1,0.5457
-SIDER,Metabolism and nutrition disorders,1427,69.8,0.5146
-SIDER,Product issues,1427,1.5,0.5741
-SIDER,Eye disorders,1427,61.4,0.6062
-SIDER,Investigations,1427,80.7,0.6531
-SIDER,Musculoskeletal and connective tissue disorders,1427,69.9,0.6086
-SIDER,Gastrointestinal disorders,1427,91.0,0.5947
-SIDER,Social circumstances,1427,17.6,0.4884
-SIDER,Immune system disorders,1427,71.8,0.5626
-SIDER,Reproductive system and breast disorders,1427,50.9,0.6729
-SIDER,"Neoplasms benign, malignant and unspecified (incl cysts and polyps)",1427,26.3,0.6427
-SIDER,General disorders and administration site conditions,1427,90.5,0.5489
-SIDER,Endocrine disorders,1427,22.6,0.5831
-SIDER,Surgical and medical procedures,1427,14.9,0.5628
-SIDER,Vascular disorders,1427,77.6,0.5153
+CLINTOX,FDA_APPROVED,1480,93.6,0.8641
 SIDER,Blood and lymphatic system disorders,1427,62.0,0.6112
-SIDER,Skin and subcutaneous tissue disorders,1427,92.4,0.6709
+SIDER,Cardiac disorders,1427,69.2,0.5401
 SIDER,"Congenital, familial and genetic disorders",1427,17.7,0.4866
+SIDER,Ear and labyrinth disorders,1427,46.2,0.5115
+SIDER,Endocrine disorders,1427,22.6,0.5831
+SIDER,Eye disorders,1427,61.4,0.6062
+SIDER,Gastrointestinal disorders,1427,91.0,0.5947
+SIDER,General disorders and administration site conditions,1427,90.5,0.5489
+SIDER,Hepatobiliary disorders,1427,52.1,0.5457
+SIDER,Immune system disorders,1427,71.8,0.5626
 SIDER,Infections and infestations,1427,70.5,0.643
-SIDER,"Respiratory, thoracic and mediastinal disorders",1427,74.3,0.5657
+SIDER,"Injury, poisoning and procedural complications",1427,66.3,0.601
+SIDER,Investigations,1427,80.7,0.6531
+SIDER,Metabolism and nutrition disorders,1427,69.8,0.5146
+SIDER,Musculoskeletal and connective tissue disorders,1427,69.9,0.6086
+SIDER,"Neoplasms benign, malignant and unspecified (incl cysts and polyps)",1427,26.3,0.6427
+SIDER,Nervous system disorders,1427,91.4,0.4691
+SIDER,"Pregnancy, puerperium and perinatal conditions",1427,8.8,0.7576
+SIDER,Product issues,1427,1.5,0.5741
 SIDER,Psychiatric disorders,1427,71.2,0.5731
 SIDER,Renal and urinary disorders,1427,63.8,0.6868
-SIDER,"Pregnancy, puerperium and perinatal conditions",1427,8.8,0.7576
-SIDER,Ear and labyrinth disorders,1427,46.2,0.5115
-SIDER,Cardiac disorders,1427,69.2,0.5401
-SIDER,Nervous system disorders,1427,91.4,0.4691
-SIDER,"Injury, poisoning and procedural complications",1427,66.3,0.601
+SIDER,Reproductive system and breast disorders,1427,50.9,0.6729
+SIDER,"Respiratory, thoracic and mediastinal disorders",1427,74.3,0.5657
+SIDER,Skin and subcutaneous tissue disorders,1427,92.4,0.6709
+SIDER,Social circumstances,1427,17.6,0.4884
+SIDER,Surgical and medical procedures,1427,14.9,0.5628
+SIDER,Vascular disorders,1427,77.6,0.5153
 TOX21,NR-AR,7258,4.2,0.7236
 TOX21,NR-AR-LBD,6751,3.5,0.759
 TOX21,NR-AhR,6542,11.7,0.7751
@@ -36,3 +36,7 @@ TOX21,NR-ER,6186,12.8,0.6234
 TOX21,NR-ER-LBD,6948,5.0,0.661
 TOX21,NR-PPAR-gamma,6443,2.9,0.629
 TOX21,SR-ARE,5825,16.2,0.7049
+TOX21,SR-ATAD5,7065,3.7,0.6495
+TOX21,SR-HSE,6460,5.8,0.7273
+TOX21,SR-MMP,5804,15.8,0.7731
+TOX21,SR-p53,6767,6.3,0.7049

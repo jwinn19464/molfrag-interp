@@ -1,0 +1,4 @@
+dataset,assays,mean_auc,std_auc,min_auc,max_auc
+CLINTOX,2,0.789,0.106,0.714,0.864
+SIDER,27,0.585,0.069,0.469,0.758
+TOX21,12,0.707,0.055,0.623,0.775

@@ -33,21 +33,21 @@ ESOL & Atom-GIN & covalent + ions & RMSE & 1.099 $\pm$ 0.025 \\
 ESOL & Atom-GIN & covalent only & RMSE & 1.127 $\pm$ 0.044 \\
 ESOL & Fragment-GIN & covalent + ions & RMSE & 0.952 $\pm$ 0.025 \\
 ESOL & Fragment-GIN & covalent only & RMSE & 0.983 $\pm$ 0.037 \\
-FREESOLV & Atom-GIN & covalent + ions & RMSE & 2.698 $\pm$ 0.089 \\
-FREESOLV & Atom-GIN & covalent only & RMSE & 2.739 $\pm$ 0.160 \\
-FREESOLV & Fragment-GIN & covalent + ions & RMSE & 2.072 $\pm$ 0.094 \\
+FREESOLV & Atom-GIN & covalent + ions & RMSE & 2.877 $\pm$ 0.434 \\
+FREESOLV & Atom-GIN & covalent only & RMSE & 2.763 $\pm$ 0.127 \\
+FREESOLV & Fragment-GIN & covalent + ions & RMSE & 2.055 $\pm$ 0.117 \\
 FREESOLV & Fragment-GIN & covalent only & RMSE & 2.040 $\pm$ 0.069 \\
-LIPO & Atom-GIN & covalent + ions & RMSE & 0.719 $\pm$ 0.012 \\
-LIPO & Atom-GIN & covalent only & RMSE & 0.731 $\pm$ 0.009 \\
-LIPO & Fragment-GIN & covalent + ions & RMSE & 0.776 $\pm$ 0.014 \\
+LIPO & Atom-GIN & covalent + ions & RMSE & 0.732 $\pm$ 0.030 \\
+LIPO & Atom-GIN & covalent only & RMSE & 0.734 $\pm$ 0.021 \\
+LIPO & Fragment-GIN & covalent + ions & RMSE & 0.764 $\pm$ 0.015 \\
 LIPO & Fragment-GIN & covalent only & RMSE & 0.783 $\pm$ 0.013 \\
-SIDER & Atom-GIN & covalent + ions & ROC-AUC & 0.610 $\pm$ 0.056 \\
-SIDER & Atom-GIN & covalent only & ROC-AUC & 0.611 $\pm$ 0.036 \\
+SIDER & Atom-GIN & covalent + ions & ROC-AUC & 0.619 $\pm$ 0.017 \\
+SIDER & Atom-GIN & covalent only & ROC-AUC & 0.616 $\pm$ 0.032 \\
 SIDER & Fragment-GIN & covalent + ions & ROC-AUC & 0.571 $\pm$ 0.028 \\
 SIDER & Fragment-GIN & covalent only & ROC-AUC & 0.565 $\pm$ 0.019 \\
-TOX21 & Atom-GIN & covalent + ions & ROC-AUC & 0.768 $\pm$ 0.006 \\
-TOX21 & Atom-GIN & covalent only & ROC-AUC & 0.770 $\pm$ 0.011 \\
-TOX21 & Fragment-GIN & covalent + ions & ROC-AUC & 0.764 $\pm$ 0.020 \\
+TOX21 & Atom-GIN & covalent + ions & ROC-AUC & 0.775 $\pm$ 0.012 \\
+TOX21 & Atom-GIN & covalent only & ROC-AUC & 0.785 $\pm$ 0.004 \\
+TOX21 & Fragment-GIN & covalent + ions & ROC-AUC & 0.769 $\pm$ 0.001 \\
 TOX21 & Fragment-GIN & covalent only & ROC-AUC & 0.775 $\pm$ 0.020 \\
 
 % Table 3: explanations (Dataset & Method & fidelity % per mode & size per mode), modes: covalent only, covalent + ions
@@ -83,14 +83,14 @@ CLINTOX & Grad-CAM, fragment GIN (size-matched) & 97.5 & 98.3 & 3.10 & 3.62 \\
 CLINTOX & Readout attention (size-matched) & 81.7 & 98.3 & 3.10 & 3.62 \\
 CLINTOX & Grad-CAM, atom GIN -> fragments (size-matched) & 79.2 & 98.3 & 3.10 & 3.62 \\
 CLINTOX & Random (half) & 74.7 & 95.3 & 2.28 & 2.30 \\
-SIDER & GSPELL (graph-level) & 75.0 & 78.3 & 2.53 & 2.50 \\
-SIDER & LLM text-only (no projector) & 76.7 & 76.7 & 2.30 & 2.53 \\
-SIDER & GNNExplainer & 88.3 & 90.0 & 1.25 & 1.85 \\
-SIDER & GNNExplainer (size-matched) & 86.7 & 85.0 & 2.58 & 2.52 \\
-SIDER & Grad-CAM, fragment GIN (size-matched) & 96.7 & 90.0 & 2.58 & 2.52 \\
-SIDER & Readout attention (size-matched) & 90.0 & 68.3 & 2.58 & 2.52 \\
-SIDER & Grad-CAM, atom GIN -> fragments (size-matched) & 76.7 & 76.7 & 2.58 & 2.52 \\
-SIDER & Random (half) & 71.0 & 55.0 & 3.02 & 3.08 \\
+SIDER & GSPELL (graph-level) & 76.3 & 78.3 & 2.63 & 2.50 \\
+SIDER & LLM text-only (no projector) & 76.3 & 76.7 & 2.32 & 2.53 \\
+SIDER & GNNExplainer & 88.1 & 90.0 & 1.20 & 1.85 \\
+SIDER & GNNExplainer (size-matched) & 86.4 & 85.0 & 2.68 & 2.52 \\
+SIDER & Grad-CAM, fragment GIN (size-matched) & 96.6 & 90.0 & 2.68 & 2.52 \\
+SIDER & Readout attention (size-matched) & 89.8 & 68.3 & 2.68 & 2.52 \\
+SIDER & Grad-CAM, atom GIN -> fragments (size-matched) & 74.6 & 76.7 & 2.68 & 2.52 \\
+SIDER & Random (half) & 68.1 & 55.0 & 3.05 & 3.08 \\
 TOX21 & GSPELL (graph-level) & 55.0 & 55.0 & 1.25 & 1.08 \\
 TOX21 & LLM text-only (no projector) & 63.3 & 65.0 & 1.17 & 1.30 \\
 TOX21 & GNNExplainer & 98.3 & 93.3 & 1.23 & 1.22 \\
@@ -149,14 +149,14 @@ CLINTOX & covalent only & Readout attention & 0.906 & 1.013 \\
 CLINTOX & covalent only & Random order & 0.993 & 0.675 \\
 CLINTOX & covalent only & GSPELL (graph-level) & 1.004 & 0.944 \\
 CLINTOX & covalent only & LLM text-only (no projector) & 1.026 & 0.998 \\
-SIDER & covalent only & Shapley (reference) & 0.477 & -0.849 \\
-SIDER & covalent only & Grad-CAM, fragment GIN & 0.517 & -0.715 \\
-SIDER & covalent only & GNNExplainer & 0.577 & -0.163 \\
-SIDER & covalent only & Readout attention & 0.607 & 0.597 \\
-SIDER & covalent only & LLM text-only (no projector) & 0.660 & 0.424 \\
-SIDER & covalent only & GSPELL (graph-level) & 0.704 & 0.618 \\
-SIDER & covalent only & Grad-CAM, atom GIN -> fragments & 0.712 & 0.520 \\
-SIDER & covalent only & Random order & 0.794 & 0.732 \\
+SIDER & covalent only & Shapley (reference) & 0.476 & -0.864 \\
+SIDER & covalent only & Grad-CAM, fragment GIN & 0.517 & -0.727 \\
+SIDER & covalent only & GNNExplainer & 0.578 & -0.167 \\
+SIDER & covalent only & Readout attention & 0.609 & 0.607 \\
+SIDER & covalent only & LLM text-only (no projector) & 0.662 & 0.430 \\
+SIDER & covalent only & Grad-CAM, atom GIN -> fragments & 0.699 & 0.520 \\
+SIDER & covalent only & GSPELL (graph-level) & 0.707 & 0.628 \\
+SIDER & covalent only & Random order & 0.791 & 0.739 \\
 TOX21 & covalent only & Shapley (reference) & 1.122 & -1.940 \\
 TOX21 & covalent only & Grad-CAM, fragment GIN & 1.125 & -1.942 \\
 TOX21 & covalent only & Readout attention & 1.137 & -0.746 \\
@@ -255,8 +255,8 @@ ESOL & covalent only & GSPELL (graph-level) & 0.774 & 0.752 & 0.666 \\
 ESOL & covalent only & LLM text-only (no projector) & 0.797 & 0.763 & 0.695 \\
 CLINTOX & covalent only & GSPELL (graph-level) & 0.462 & 0.598 & 0.622 \\
 CLINTOX & covalent only & LLM text-only (no projector) & 0.353 & 0.551 & 0.318 \\
-SIDER & covalent only & GSPELL (graph-level) & 0.621 & 0.666 & 0.636 \\
-SIDER & covalent only & LLM text-only (no projector) & 0.730 & 0.716 & 0.721 \\
+SIDER & covalent only & GSPELL (graph-level) & 0.613 & 0.660 & 0.625 \\
+SIDER & covalent only & LLM text-only (no projector) & 0.725 & 0.710 & 0.713 \\
 TOX21 & covalent only & GSPELL (graph-level) & 0.370 & 0.757 & 0.583 \\
 TOX21 & covalent only & LLM text-only (no projector) & 0.377 & 0.737 & 0.562 \\
 FREESOLV & covalent only & GSPELL (graph-level) & 0.878 & 0.815 & 0.833 \\
