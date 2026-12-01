@@ -5,3 +5,6 @@ checkpoints/
 __pycache__/
 .ipynb_checkpoints/
 gspell_*_explanations.json
+
+hf_token.txt
+.hf_token
