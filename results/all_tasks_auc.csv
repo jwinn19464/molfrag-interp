@@ -1,0 +1,3 @@
+dataset,task,molecules,pct_positive,test_auc
+CLINTOX,FDA_APPROVED,1480,93.6,0.8641
+CLINTOX,CT_TOX,1480,7.6,0.7138
