@@ -3,80 +3,136 @@ BBBP & covalent only & classification & 2039 & 4.1 $\pm$ 2.4 & 23 & 99.5 & 12.8 
 BACE & covalent only & classification & 1513 & 7.2 $\pm$ 3.4 & 22 & 93.1 & 0.3 \\
 ESOL & covalent only & regression & 1128 & 2.3 $\pm$ 1.7 & 9 & 100.0 & 50.7 \\
 CLINTOX & covalent only & classification & 1480 & 4.9 $\pm$ 3.9 & 36 & 95.9 & 12.4 \\
+SIDER & covalent only & classification & 1427 & 6.4 $\pm$ 11.4 & 137 & 93.2 & 14.9 \\
+TOX21 & covalent only & classification & 5804 & 3.3 $\pm$ 2.7 & 33 & 98.9 & 28.7 \\
+FREESOLV & covalent only & regression & 642 & 1.7 $\pm$ 1.1 & 7 & 100.0 & 63.4 \\
+LIPO & covalent only & regression & 4200 & 5.7 $\pm$ 2.4 & 18 & 99.7 & 3.8 \\
 BBBP & covalent + ions & classification & 2039 & 4.1 $\pm$ 2.5 & 23 & 99.4 & 12.3 \\
 BACE & covalent + ions & classification & 1513 & 7.2 $\pm$ 3.4 & 22 & 93.1 & 0.3 \\
 ESOL & covalent + ions & regression & 1128 & 2.3 $\pm$ 1.7 & 9 & 100.0 & 50.7 \\
 CLINTOX & covalent + ions & classification & 1480 & 5.0 $\pm$ 4.0 & 37 & 95.9 & 11.6 \\
+SIDER & covalent + ions & classification & 1427 & 6.7 $\pm$ 11.6 & 137 & 92.8 & 12.1 \\
+TOX21 & covalent + ions & classification & 5804 & 3.4 $\pm$ 2.7 & 33 & 98.9 & 27.3 \\
+FREESOLV & covalent + ions & regression & 642 & 1.7 $\pm$ 1.1 & 7 & 100.0 & 63.4 \\
+LIPO & covalent + ions & regression & 4200 & 5.7 $\pm$ 2.4 & 18 & 99.7 & 3.8 \\
 
 % Table 2: base models (Dataset & Model & Mode & Metric & Test mean ± std over seeds)
-BACE & Atom-GIN & covalent + ions & ROC-AUC & 0.806 $\pm$ 0.014 \\
-BACE & Atom-GIN & covalent only & ROC-AUC & 0.760 $\pm$ 0.008 \\
+BACE & Atom-GIN & covalent + ions & ROC-AUC & 0.761 $\pm$ 0.019 \\
+BACE & Atom-GIN & covalent only & ROC-AUC & 0.732 $\pm$ 0.039 \\
 BACE & Fragment-GIN & covalent + ions & ROC-AUC & 0.800 $\pm$ 0.018 \\
 BACE & Fragment-GIN & covalent only & ROC-AUC & 0.776 $\pm$ 0.017 \\
 BBBP & Atom-GIN & covalent + ions & ROC-AUC & 0.670 $\pm$ 0.038 \\
-BBBP & Atom-GIN & covalent only & ROC-AUC & 0.688 $\pm$ 0.037 \\
+BBBP & Atom-GIN & covalent only & ROC-AUC & 0.685 $\pm$ 0.018 \\
 BBBP & Fragment-GIN & covalent + ions & ROC-AUC & 0.721 $\pm$ 0.018 \\
 BBBP & Fragment-GIN & covalent only & ROC-AUC & 0.718 $\pm$ 0.022 \\
-CLINTOX & Atom-GIN & covalent + ions & ROC-AUC & 0.875 $\pm$ 0.045 \\
+CLINTOX & Atom-GIN & covalent + ions & ROC-AUC & 0.853 $\pm$ 0.051 \\
 CLINTOX & Atom-GIN & covalent only & ROC-AUC & 0.881 $\pm$ 0.012 \\
-CLINTOX & Fragment-GIN & covalent + ions & ROC-AUC & 0.745 $\pm$ 0.040 \\
-CLINTOX & Fragment-GIN & covalent only & ROC-AUC & 0.757 $\pm$ 0.002 \\
-ESOL & Atom-GIN & covalent + ions & RMSE & 1.124 $\pm$ 0.041 \\
+CLINTOX & Fragment-GIN & covalent + ions & ROC-AUC & 0.719 $\pm$ 0.024 \\
+CLINTOX & Fragment-GIN & covalent only & ROC-AUC & 0.744 $\pm$ 0.029 \\
+ESOL & Atom-GIN & covalent + ions & RMSE & 1.099 $\pm$ 0.025 \\
 ESOL & Atom-GIN & covalent only & RMSE & 1.127 $\pm$ 0.044 \\
 ESOL & Fragment-GIN & covalent + ions & RMSE & 0.952 $\pm$ 0.025 \\
-ESOL & Fragment-GIN & covalent only & RMSE & 0.985 $\pm$ 0.037 \\
+ESOL & Fragment-GIN & covalent only & RMSE & 0.983 $\pm$ 0.037 \\
+FREESOLV & Atom-GIN & covalent + ions & RMSE & 2.698 $\pm$ 0.089 \\
+FREESOLV & Atom-GIN & covalent only & RMSE & 2.739 $\pm$ 0.160 \\
+FREESOLV & Fragment-GIN & covalent + ions & RMSE & 2.072 $\pm$ 0.094 \\
+FREESOLV & Fragment-GIN & covalent only & RMSE & 2.040 $\pm$ 0.069 \\
+LIPO & Atom-GIN & covalent + ions & RMSE & 0.719 $\pm$ 0.012 \\
+LIPO & Atom-GIN & covalent only & RMSE & 0.731 $\pm$ 0.009 \\
+LIPO & Fragment-GIN & covalent + ions & RMSE & 0.776 $\pm$ 0.014 \\
+LIPO & Fragment-GIN & covalent only & RMSE & 0.783 $\pm$ 0.013 \\
+SIDER & Atom-GIN & covalent + ions & ROC-AUC & 0.610 $\pm$ 0.056 \\
+SIDER & Atom-GIN & covalent only & ROC-AUC & 0.611 $\pm$ 0.036 \\
+SIDER & Fragment-GIN & covalent + ions & ROC-AUC & 0.571 $\pm$ 0.028 \\
+SIDER & Fragment-GIN & covalent only & ROC-AUC & 0.565 $\pm$ 0.019 \\
+TOX21 & Atom-GIN & covalent + ions & ROC-AUC & 0.768 $\pm$ 0.006 \\
+TOX21 & Atom-GIN & covalent only & ROC-AUC & 0.770 $\pm$ 0.011 \\
+TOX21 & Fragment-GIN & covalent + ions & ROC-AUC & 0.764 $\pm$ 0.020 \\
+TOX21 & Fragment-GIN & covalent only & ROC-AUC & 0.775 $\pm$ 0.020 \\
 
 % Table 3: explanations (Dataset & Method & fidelity % per mode & size per mode), modes: covalent only, covalent + ions
-BBBP & GSPELL (graph-level) & 91.7 & 86.7 & 3.37 & 3.60 \\
+BBBP & GSPELL (graph-level) & 92.5 & 86.7 & 3.48 & 3.63 \\
 BBBP & LLM text-only (no projector) & 93.3 & 88.3 & 3.17 & 3.05 \\
-BBBP & GNNExplainer & 91.7 & 93.3 & 1.15 & 1.22 \\
-BBBP & GNNExplainer (size-matched) & 91.7 & 88.3 & 3.40 & 3.65 \\
-BBBP & Grad-CAM, fragment GIN (size-matched) & 90.0 & 88.3 & 3.40 & 3.65 \\
-BBBP & Readout attention (size-matched) & 86.7 & 86.7 & 3.40 & 3.65 \\
-BBBP & Grad-CAM, atom GIN -> fragments (size-matched) & 91.7 & 85.0 & 3.40 & 3.65 \\
+BBBP & GNNExplainer & 91.7 & 92.5 & 1.15 & 1.23 \\
+BBBP & GNNExplainer (size-matched) & 91.7 & 88.3 & 3.50 & 3.68 \\
+BBBP & Grad-CAM, fragment GIN (size-matched) & 91.7 & 88.3 & 3.50 & 3.68 \\
+BBBP & Readout attention (size-matched) & 87.5 & 86.7 & 3.50 & 3.68 \\
+BBBP & Grad-CAM, atom GIN -> fragments (size-matched) & 90.0 & 85.0 & 3.50 & 3.68 \\
 BBBP & Random (half) & 89.3 & 86.3 & 2.93 & 2.95 \\
-BACE & GSPELL (graph-level) & 78.3 & 81.7 & 3.17 & 2.65 \\
+BACE & GSPELL (graph-level) & 80.0 & 81.7 & 3.21 & 2.72 \\
 BACE & LLM text-only (no projector) & 70.0 & 63.3 & 2.55 & 2.32 \\
-BACE & GNNExplainer & 91.7 & 93.3 & 2.38 & 1.82 \\
-BACE & GNNExplainer (size-matched) & 90.0 & 96.7 & 3.30 & 2.75 \\
-BACE & Grad-CAM, fragment GIN (size-matched) & 98.3 & 100.0 & 3.30 & 2.75 \\
-BACE & Readout attention (size-matched) & 81.7 & 91.7 & 3.30 & 2.75 \\
-BACE & Grad-CAM, atom GIN -> fragments (size-matched) & 73.3 & 80.0 & 3.30 & 2.75 \\
+BACE & GNNExplainer & 91.7 & 93.3 & 2.38 & 1.77 \\
+BACE & GNNExplainer (size-matched) & 89.2 & 94.2 & 3.33 & 2.82 \\
+BACE & Grad-CAM, fragment GIN (size-matched) & 98.3 & 100.0 & 3.33 & 2.82 \\
+BACE & Readout attention (size-matched) & 84.2 & 91.7 & 3.33 & 2.82 \\
+BACE & Grad-CAM, atom GIN -> fragments (size-matched) & 71.7 & 81.7 & 3.33 & 2.82 \\
 BACE & Random (half) & 73.3 & 77.7 & 3.43 & 3.43 \\
 ESOL & GSPELL (graph-level) & 70.0 & 78.3 & 2.38 & 2.33 \\
 ESOL & LLM text-only (no projector) & 71.7 & 78.3 & 2.40 & 2.40 \\
-ESOL & GNNExplainer & 76.7 & 80.0 & 1.68 & 1.55 \\
-ESOL & GNNExplainer (size-matched) & 75.0 & 78.3 & 2.40 & 2.33 \\
+ESOL & GNNExplainer & 75.8 & 80.0 & 1.67 & 1.55 \\
+ESOL & GNNExplainer (size-matched) & 74.2 & 78.3 & 2.40 & 2.33 \\
 ESOL & Grad-CAM, fragment GIN (size-matched) & 83.3 & 85.0 & 2.40 & 2.33 \\
 ESOL & Readout attention (size-matched) & 76.7 & 85.0 & 2.40 & 2.33 \\
 ESOL & Grad-CAM, atom GIN -> fragments (size-matched) & 76.7 & 78.3 & 2.40 & 2.33 \\
 ESOL & Random (half) & 53.0 & 61.0 & 2.20 & 2.20 \\
-CLINTOX & GSPELL (graph-level) & 75.0 & 96.7 & 3.12 & 3.60 \\
+CLINTOX & GSPELL (graph-level) & 74.2 & 96.7 & 3.10 & 3.62 \\
 CLINTOX & LLM text-only (no projector) & 66.7 & 96.7 & 2.58 & 3.02 \\
-CLINTOX & GNNExplainer & 76.7 & 100.0 & 1.35 & 1.07 \\
-CLINTOX & GNNExplainer (size-matched) & 88.3 & 100.0 & 3.12 & 3.60 \\
-CLINTOX & Grad-CAM, fragment GIN (size-matched) & 98.3 & 98.3 & 3.12 & 3.60 \\
-CLINTOX & Readout attention (size-matched) & 81.7 & 98.3 & 3.12 & 3.60 \\
-CLINTOX & Grad-CAM, atom GIN -> fragments (size-matched) & 81.7 & 98.3 & 3.12 & 3.60 \\
+CLINTOX & GNNExplainer & 76.7 & 100.0 & 1.38 & 1.07 \\
+CLINTOX & GNNExplainer (size-matched) & 87.5 & 100.0 & 3.10 & 3.62 \\
+CLINTOX & Grad-CAM, fragment GIN (size-matched) & 97.5 & 98.3 & 3.10 & 3.62 \\
+CLINTOX & Readout attention (size-matched) & 81.7 & 98.3 & 3.10 & 3.62 \\
+CLINTOX & Grad-CAM, atom GIN -> fragments (size-matched) & 79.2 & 98.3 & 3.10 & 3.62 \\
 CLINTOX & Random (half) & 74.7 & 95.3 & 2.28 & 2.30 \\
+SIDER & GSPELL (graph-level) & 75.0 & 78.3 & 2.53 & 2.50 \\
+SIDER & LLM text-only (no projector) & 76.7 & 76.7 & 2.30 & 2.53 \\
+SIDER & GNNExplainer & 88.3 & 90.0 & 1.25 & 1.85 \\
+SIDER & GNNExplainer (size-matched) & 86.7 & 85.0 & 2.58 & 2.52 \\
+SIDER & Grad-CAM, fragment GIN (size-matched) & 96.7 & 90.0 & 2.58 & 2.52 \\
+SIDER & Readout attention (size-matched) & 90.0 & 68.3 & 2.58 & 2.52 \\
+SIDER & Grad-CAM, atom GIN -> fragments (size-matched) & 76.7 & 76.7 & 2.58 & 2.52 \\
+SIDER & Random (half) & 71.0 & 55.0 & 3.02 & 3.08 \\
+TOX21 & GSPELL (graph-level) & 55.0 & 55.0 & 1.25 & 1.08 \\
+TOX21 & LLM text-only (no projector) & 63.3 & 65.0 & 1.17 & 1.30 \\
+TOX21 & GNNExplainer & 98.3 & 93.3 & 1.23 & 1.22 \\
+TOX21 & GNNExplainer (size-matched) & 93.3 & 95.0 & 1.62 & 1.47 \\
+TOX21 & Grad-CAM, fragment GIN (size-matched) & 93.3 & 96.7 & 1.62 & 1.47 \\
+TOX21 & Readout attention (size-matched) & 91.7 & 93.3 & 1.62 & 1.47 \\
+TOX21 & Grad-CAM, atom GIN -> fragments (size-matched) & 88.3 & 90.0 & 1.62 & 1.47 \\
+TOX21 & Random (half) & 89.0 & 89.7 & 2.52 & 2.55 \\
+FREESOLV & GSPELL (graph-level) & 80.0 & 65.0 & 1.95 & 1.55 \\
+FREESOLV & LLM text-only (no projector) & 60.0 & 60.0 & 1.25 & 1.25 \\
+FREESOLV & GNNExplainer & 90.0 & 90.0 & 1.75 & 1.85 \\
+FREESOLV & GNNExplainer (size-matched) & 90.0 & 85.0 & 2.05 & 1.75 \\
+FREESOLV & Grad-CAM, fragment GIN (size-matched) & 100.0 & 95.0 & 2.05 & 1.75 \\
+FREESOLV & Readout attention (size-matched) & 70.0 & 55.0 & 2.05 & 1.75 \\
+FREESOLV & Grad-CAM, atom GIN -> fragments (size-matched) & 95.0 & 90.0 & 2.05 & 1.75 \\
+FREESOLV & Random (half) & 63.0 & 62.0 & 1.95 & 1.95 \\
+LIPO & GSPELL (graph-level) & 71.7 & 68.3 & 2.68 & 2.85 \\
+LIPO & LLM text-only (no projector) & 61.7 & 68.3 & 2.38 & 2.30 \\
+LIPO & GNNExplainer & 61.7 & 61.7 & 1.52 & 1.25 \\
+LIPO & GNNExplainer (size-matched) & 73.3 & 73.3 & 2.83 & 3.05 \\
+LIPO & Grad-CAM, fragment GIN (size-matched) & 90.0 & 90.0 & 2.83 & 3.05 \\
+LIPO & Readout attention (size-matched) & 78.3 & 81.7 & 2.83 & 3.05 \\
+LIPO & Grad-CAM, atom GIN -> fragments (size-matched) & 76.7 & 83.3 & 2.83 & 3.05 \\
+LIPO & Random (half) & 56.7 & 60.7 & 3.07 & 3.07 \\
 
 % Table 4: share of fragments removed before the class flips (Dataset & Mode & Method & steps & deletion AUC)
 BBBP & covalent only & Shapley (reference) & 1.101 & 0.771 \\
 BBBP & covalent only & GNNExplainer & 1.101 & 1.418 \\
-BBBP & covalent only & GSPELL (graph-level) & 1.103 & 1.568 \\
-BBBP & covalent only & Grad-CAM, atom GIN -> fragments & 1.104 & 1.585 \\
+BBBP & covalent only & GSPELL (graph-level) & 1.104 & 1.577 \\
 BBBP & covalent only & Grad-CAM, fragment GIN & 1.106 & 0.838 \\
+BBBP & covalent only & Grad-CAM, atom GIN -> fragments & 1.106 & 1.632 \\
 BBBP & covalent only & LLM text-only (no projector) & 1.106 & 1.506 \\
 BBBP & covalent only & Random order & 1.120 & 1.525 \\
 BBBP & covalent only & Readout attention & 1.124 & 1.562 \\
 BACE & covalent only & Shapley (reference) & 0.508 & -1.118 \\
 BACE & covalent only & Grad-CAM, fragment GIN & 0.564 & -0.928 \\
 BACE & covalent only & Readout attention & 0.682 & -0.224 \\
-BACE & covalent only & GSPELL (graph-level) & 0.710 & 0.043 \\
+BACE & covalent only & GSPELL (graph-level) & 0.716 & 0.002 \\
 BACE & covalent only & GNNExplainer & 0.716 & -0.364 \\
 BACE & covalent only & LLM text-only (no projector) & 0.717 & -0.103 \\
 BACE & covalent only & Random order & 0.802 & 0.279 \\
-BACE & covalent only & Grad-CAM, atom GIN -> fragments & 0.810 & 0.378 \\
+BACE & covalent only & Grad-CAM, atom GIN -> fragments & 0.840 & 0.435 \\
 ESOL & covalent only & Shapley (reference) & 0.551 & -3.334 \\
 ESOL & covalent only & Grad-CAM, fragment GIN & 0.566 & -1.769 \\
 ESOL & covalent only & Grad-CAM, atom GIN -> fragments & 0.588 & -1.387 \\
@@ -93,6 +149,38 @@ CLINTOX & covalent only & Readout attention & 0.906 & 1.013 \\
 CLINTOX & covalent only & Random order & 0.993 & 0.675 \\
 CLINTOX & covalent only & GSPELL (graph-level) & 1.004 & 0.944 \\
 CLINTOX & covalent only & LLM text-only (no projector) & 1.026 & 0.998 \\
+SIDER & covalent only & Shapley (reference) & 0.477 & -0.849 \\
+SIDER & covalent only & Grad-CAM, fragment GIN & 0.517 & -0.715 \\
+SIDER & covalent only & GNNExplainer & 0.577 & -0.163 \\
+SIDER & covalent only & Readout attention & 0.607 & 0.597 \\
+SIDER & covalent only & LLM text-only (no projector) & 0.660 & 0.424 \\
+SIDER & covalent only & GSPELL (graph-level) & 0.704 & 0.618 \\
+SIDER & covalent only & Grad-CAM, atom GIN -> fragments & 0.712 & 0.520 \\
+SIDER & covalent only & Random order & 0.794 & 0.732 \\
+TOX21 & covalent only & Shapley (reference) & 1.122 & -1.940 \\
+TOX21 & covalent only & Grad-CAM, fragment GIN & 1.125 & -1.942 \\
+TOX21 & covalent only & Readout attention & 1.137 & -0.746 \\
+TOX21 & covalent only & GSPELL (graph-level) & 1.141 & -0.586 \\
+TOX21 & covalent only & GNNExplainer & 1.146 & -0.764 \\
+TOX21 & covalent only & LLM text-only (no projector) & 1.149 & -1.182 \\
+TOX21 & covalent only & Random order & 1.151 & -0.469 \\
+TOX21 & covalent only & Grad-CAM, atom GIN -> fragments & 1.155 & -0.543 \\
+FREESOLV & covalent only & Shapley (reference) & 0.501 & -0.480 \\
+FREESOLV & covalent only & GNNExplainer & 0.519 & -0.308 \\
+FREESOLV & covalent only & Grad-CAM, fragment GIN & 0.536 & -0.392 \\
+FREESOLV & covalent only & Grad-CAM, atom GIN -> fragments & 0.576 & -0.273 \\
+FREESOLV & covalent only & GSPELL (graph-level) & 0.632 & -0.114 \\
+FREESOLV & covalent only & LLM text-only (no projector) & 0.704 & -0.091 \\
+FREESOLV & covalent only & Readout attention & 0.801 & 0.167 \\
+FREESOLV & covalent only & Random order & 0.843 & 0.205 \\
+LIPO & covalent only & Shapley (reference) & 0.372 & -5.798 \\
+LIPO & covalent only & Grad-CAM, fragment GIN & 0.403 & -5.056 \\
+LIPO & covalent only & Readout attention & 0.538 & -1.677 \\
+LIPO & covalent only & Grad-CAM, atom GIN -> fragments & 0.544 & -0.944 \\
+LIPO & covalent only & GNNExplainer & 0.549 & -2.200 \\
+LIPO & covalent only & LLM text-only (no projector) & 0.560 & -3.890 \\
+LIPO & covalent only & GSPELL (graph-level) & 0.593 & -2.722 \\
+LIPO & covalent only & Random order & 0.692 & -1.297 \\
 BBBP & covalent + ions & Shapley (reference) & 1.060 & 0.232 \\
 BBBP & covalent + ions & Grad-CAM, fragment GIN & 1.063 & 0.527 \\
 BBBP & covalent + ions & GSPELL (graph-level) & 1.094 & 1.373 \\
@@ -123,18 +211,58 @@ CLINTOX & covalent + ions & Grad-CAM, fragment GIN & 0.891 & 0.058 \\
 CLINTOX & covalent + ions & Readout attention & 0.893 & -0.197 \\
 CLINTOX & covalent + ions & Grad-CAM, atom GIN -> fragments & 0.940 & 0.590 \\
 CLINTOX & covalent + ions & Random order & 0.952 & 0.394 \\
-CLINTOX & covalent + ions & GSPELL (graph-level) & 0.954 & 0.512 \\
+CLINTOX & covalent + ions & GSPELL (graph-level) & 0.953 & 0.512 \\
 CLINTOX & covalent + ions & LLM text-only (no projector) & 0.961 & 0.545 \\
+SIDER & covalent + ions & Shapley (reference) & 0.373 & -1.254 \\
+SIDER & covalent + ions & Grad-CAM, fragment GIN & 0.383 & -1.116 \\
+SIDER & covalent + ions & GNNExplainer & 0.417 & -0.811 \\
+SIDER & covalent + ions & Grad-CAM, atom GIN -> fragments & 0.467 & -0.143 \\
+SIDER & covalent + ions & LLM text-only (no projector) & 0.490 & -0.506 \\
+SIDER & covalent + ions & GSPELL (graph-level) & 0.506 & -0.177 \\
+SIDER & covalent + ions & Readout attention & 0.585 & 0.077 \\
+SIDER & covalent + ions & Random order & 0.683 & 0.184 \\
+TOX21 & covalent + ions & Shapley (reference) & 0.881 & -0.617 \\
+TOX21 & covalent + ions & Grad-CAM, fragment GIN & 0.887 & -0.465 \\
+TOX21 & covalent + ions & GSPELL (graph-level) & 0.908 & 0.257 \\
+TOX21 & covalent + ions & LLM text-only (no projector) & 0.911 & 0.249 \\
+TOX21 & covalent + ions & Grad-CAM, atom GIN -> fragments & 0.912 & 0.180 \\
+TOX21 & covalent + ions & Random order & 0.913 & 0.394 \\
+TOX21 & covalent + ions & GNNExplainer & 0.914 & 0.175 \\
+TOX21 & covalent + ions & Readout attention & 0.919 & 0.278 \\
+FREESOLV & covalent + ions & GNNExplainer & 0.480 & -0.195 \\
+FREESOLV & covalent + ions & Shapley (reference) & 0.492 & -0.267 \\
+FREESOLV & covalent + ions & Grad-CAM, atom GIN -> fragments & 0.517 & 0.200 \\
+FREESOLV & covalent + ions & Grad-CAM, fragment GIN & 0.523 & -0.132 \\
+FREESOLV & covalent + ions & GSPELL (graph-level) & 0.613 & 0.017 \\
+FREESOLV & covalent + ions & LLM text-only (no projector) & 0.619 & 0.116 \\
+FREESOLV & covalent + ions & Random order & 0.724 & 0.390 \\
+FREESOLV & covalent + ions & Readout attention & 0.755 & 0.303 \\
+LIPO & covalent + ions & Shapley (reference) & 0.421 & -2.486 \\
+LIPO & covalent + ions & Grad-CAM, fragment GIN & 0.421 & -2.248 \\
+LIPO & covalent + ions & Readout attention & 0.538 & 0.290 \\
+LIPO & covalent + ions & Grad-CAM, atom GIN -> fragments & 0.600 & 1.346 \\
+LIPO & covalent + ions & LLM text-only (no projector) & 0.612 & -0.254 \\
+LIPO & covalent + ions & GSPELL (graph-level) & 0.669 & 0.336 \\
+LIPO & covalent + ions & GNNExplainer & 0.735 & 2.096 \\
+LIPO & covalent + ions & Random order & 0.744 & 1.236 \\
 
 % Table 4b: LLM support vs. Shapley (Dataset & Mode & Method & AUROC & precision of YES & recall of decisive)
-BBBP & covalent only & GSPELL (graph-level) & 0.526 & 0.708 & 0.594 \\
+BBBP & covalent only & GSPELL (graph-level) & 0.490 & 0.687 & 0.706 \\
 BBBP & covalent only & LLM text-only (no projector) & 0.536 & 0.725 & 0.625 \\
-BACE & covalent only & GSPELL (graph-level) & 0.598 & 0.727 & 0.700 \\
+BACE & covalent only & GSPELL (graph-level) & 0.591 & 0.723 & 0.703 \\
 BACE & covalent only & LLM text-only (no projector) & 0.659 & 0.783 & 0.644 \\
 ESOL & covalent only & GSPELL (graph-level) & 0.774 & 0.752 & 0.666 \\
 ESOL & covalent only & LLM text-only (no projector) & 0.797 & 0.763 & 0.695 \\
 CLINTOX & covalent only & GSPELL (graph-level) & 0.462 & 0.598 & 0.622 \\
 CLINTOX & covalent only & LLM text-only (no projector) & 0.353 & 0.551 & 0.318 \\
+SIDER & covalent only & GSPELL (graph-level) & 0.621 & 0.666 & 0.636 \\
+SIDER & covalent only & LLM text-only (no projector) & 0.730 & 0.716 & 0.721 \\
+TOX21 & covalent only & GSPELL (graph-level) & 0.370 & 0.757 & 0.583 \\
+TOX21 & covalent only & LLM text-only (no projector) & 0.377 & 0.737 & 0.562 \\
+FREESOLV & covalent only & GSPELL (graph-level) & 0.878 & 0.815 & 0.833 \\
+FREESOLV & covalent only & LLM text-only (no projector) & 0.771 & 0.792 & 0.714 \\
+LIPO & covalent only & GSPELL (graph-level) & 0.722 & 0.771 & 0.647 \\
+LIPO & covalent only & LLM text-only (no projector) & 0.799 & 0.811 & 0.694 \\
 BBBP & covalent + ions & GSPELL (graph-level) & 0.615 & 0.860 & 0.611 \\
 BBBP & covalent + ions & LLM text-only (no projector) & 0.569 & 0.872 & 0.574 \\
 BACE & covalent + ions & GSPELL (graph-level) & 0.549 & 0.701 & 0.710 \\
@@ -143,4 +271,12 @@ ESOL & covalent + ions & GSPELL (graph-level) & 0.765 & 0.762 & 0.668 \\
 ESOL & covalent + ions & LLM text-only (no projector) & 0.799 & 0.769 & 0.662 \\
 CLINTOX & covalent + ions & GSPELL (graph-level) & 0.561 & 0.781 & 0.688 \\
 CLINTOX & covalent + ions & LLM text-only (no projector) & 0.375 & 0.770 & 0.562 \\
+SIDER & covalent + ions & GSPELL (graph-level) & 0.790 & 0.752 & 0.784 \\
+SIDER & covalent + ions & LLM text-only (no projector) & 0.853 & 0.810 & 0.859 \\
+TOX21 & covalent + ions & GSPELL (graph-level) & 0.450 & 0.730 & 0.746 \\
+TOX21 & covalent + ions & LLM text-only (no projector) & 0.458 & 0.696 & 0.746 \\
+FREESOLV & covalent + ions & GSPELL (graph-level) & 0.933 & 0.870 & 0.690 \\
+FREESOLV & covalent + ions & LLM text-only (no projector) & 0.804 & 0.812 & 0.714 \\
+LIPO & covalent + ions & GSPELL (graph-level) & 0.743 & 0.671 & 0.588 \\
+LIPO & covalent + ions & LLM text-only (no projector) & 0.818 & 0.837 & 0.707 \\
 
