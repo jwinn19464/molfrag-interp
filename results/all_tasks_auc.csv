@@ -21,3 +21,11 @@ SIDER,Skin and subcutaneous tissue disorders,1427,92.4,0.6709
 SIDER,"Congenital, familial and genetic disorders",1427,17.7,0.4866
 SIDER,Infections and infestations,1427,70.5,0.643
 SIDER,"Respiratory, thoracic and mediastinal disorders",1427,74.3,0.5657
+SIDER,Psychiatric disorders,1427,71.2,0.5731
+SIDER,Renal and urinary disorders,1427,63.8,0.6868
+SIDER,"Pregnancy, puerperium and perinatal conditions",1427,8.8,0.7576
+SIDER,Ear and labyrinth disorders,1427,46.2,0.5115
+SIDER,Cardiac disorders,1427,69.2,0.5401
+SIDER,Nervous system disorders,1427,91.4,0.4691
+SIDER,"Injury, poisoning and procedural complications",1427,66.3,0.601
+TOX21,NR-AR,7258,4.2,0.7236
